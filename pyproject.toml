@@ -1,0 +1,17 @@
+[project]
+name = "briefready-xh1"
+version = "0.1.0"
+description = "BriefReady (XH-1 hackathon) - Round 1 planning workspace; no product code before build window."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.uv]
+# Project-specific uv environment for XH-1 only.
+package = false
+
+[dependency-groups]
+dev = [
+  "pytest>=8.0",
+  "ruff>=0.9",
+]

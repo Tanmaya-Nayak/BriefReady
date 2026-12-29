@@ -1,0 +1,23 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.DS_Store
+*.egg-info/
+dist/
+build/
+.env
+.env.*
+!.env.example
+!web/.env.example
+*.key
+
+# Next.js / web product
+web/node_modules/
+web/.next/
+web/.env.local
+web/.env*.local
+web/.vercel/
+*.tsbuildinfo
