@@ -11,6 +11,8 @@
 
 **We are inside the official build window.** The working product lives in [`web/`](web/) — a Next.js 15 (App Router) + TypeScript (strict) + Tailwind + Zod + Vitest app. The Round 1 plan below is preserved unchanged.
 
+- **Live demo:** https://briefready-neon-alpha.vercel.app (deployed on Vercel; every push to `main` auto-deploys)
+
 - **Run it:** `cd web && npm install && npm run dev` → API at `POST /api/review` and `POST /api/reply-update`. Tests: `npm run test` (55 backend tests). Typecheck: `npx tsc --noEmit`. Production: `npm run build && npm run start`.
 - **API contract (the UI is built separately against it):** [`docs/API_CONTRACT.md`](docs/API_CONTRACT.md) — shared types, both endpoints, real captured JSON, UI integration notes.
 - **Backend report:** [`docs/ROUND2_BACKEND_REPORT.md`](docs/ROUND2_BACKEND_REPORT.md) — completed features, tech/implementation details, the documented model change, real test results.
