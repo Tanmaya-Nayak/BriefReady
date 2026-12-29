@@ -3,7 +3,7 @@
 **Author/owner:** Sai Tanmaya Nayak — backend & verification lead (`https://github.com/Tanmaya-Nayak`)
 **Team:** HOGWARTS_COD3RS — KIIT University, 3rd-year BTech CS.
 **Scope of this report:** backend only (`web/src/lib/**`, `web/src/app/api/**`, backend tests, API contract, deployment config). The UI/UX half is reported separately by Sagnik Mukherjee in `docs/UI_UX_REPORT.md`.
-**Deployment link:** `[PASTE LIVE VERCEL URL HERE BEFORE SUBMITTING]` — never invent the URL; deploy `web/` (Root Directory `web`) and add `GEMINI_API_KEY` in Vercel Environment Variables (Production & Preview), then paste the real link.
+**Deployment link:** `https://briefready-neon-alpha.vercel.app` — deployed on Vercel (project `briefready`, deployed from the `web/` directory) with `GEMINI_API_KEY` set as a Vercel Environment Variable (Secret) for both **Production** and **Preview**. Live-verified after deploy: root page HTTP 200; `/api/review` rules-only ~0.9 s; `/api/review` AI mode HTTP 200 with `modeUsed: 'ai'`, `modelUsed: 'gemini-2.5-flash'` (~3.1 s) and no key material in the response; `/api/reply-update` returns the full `review`/`changes`/`changeTrail`/coverage payload (verified 0/7 → 3/7 coverage progression on a live request).
 
 All claims below were verified by running the commands themselves on the Round 2 build (29 Dec 2026). Nothing here is assumed.
 
@@ -38,7 +38,7 @@ All claims below were verified by running the commands themselves on the Round 2
 - **Multi-turn reply chains** (reply #2 on top of reply #1, cross-message contradiction detection): deliberately NOT built — this is a committed Round 3 improvement. Round 2 supports one reply at a time, applied robustly.
 - **Consent-based anonymised request evaluation (15-request target):** collection still **in progress**; no results are claimed. The test harness (Vitest suites + quote-invariant checks over sample fixtures) is ready to run over a collected set when it exists.
 - **Playwright smoke test:** not built; replaced by the documented manual curl walkthrough (all steps below actually run).
-- **Vercel deployment:** pending user action (commands provided in `docs/API_CONTRACT.md`-adjacent notes and the final report; `GEMINI_API_KEY` must be added in Vercel env vars).
+- **Vercel deployment:** **done** — project `briefready` on Vercel, deployed from `web/`, `GEMINI_API_KEY` configured as Production + Preview environment variables (encrypted/Secret, never exposed to the client), production URL `https://briefready-neon-alpha.vercel.app` live-verified (see deployment link above).
 
 ---
 
