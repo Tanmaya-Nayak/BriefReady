@@ -7,6 +7,29 @@
 
 ---
 
+## Round 2 (The Build) — product code
+
+**We are inside the official build window.** The working product lives in [`web/`](web/) — a Next.js 15 (App Router) + TypeScript (strict) + Tailwind + Zod + Vitest app. The Round 1 plan below is preserved unchanged.
+
+- **Run it:** `cd web && npm install && npm run dev` → API at `POST /api/review` and `POST /api/reply-update`. Tests: `npm run test` (55 backend tests). Typecheck: `npx tsc --noEmit`. Production: `npm run build && npm run start`.
+- **API contract (the UI is built separately against it):** [`docs/API_CONTRACT.md`](docs/API_CONTRACT.md) — shared types, both endpoints, real captured JSON, UI integration notes.
+- **Backend report:** [`docs/ROUND2_BACKEND_REPORT.md`](docs/ROUND2_BACKEND_REPORT.md) — completed features, tech/implementation details, the documented model change, real test results.
+- **Round 1 plan:** [`docs/BriefReady_Round1.pdf`](docs/BriefReady_Round1.pdf) / [`docs/BriefReady_Round1.docx`](docs/BriefReady_Round1.docx) and the sections below.
+
+### Team & Round 2 ownership
+
+- **Sai Tanmaya Nayak** — `https://github.com/Tanmaya-Nayak` — backend & verification: schema/contract, rules engine, quote verification & label logic, Gemini AI adapter, API routes, reply-merge backend, backend tests, deployment config.
+- **Sagnik Mukherjee** — `https://github.com/sagnikmukherjeecode` — frontend & UI/UX: all user-facing screens/components/styling, built against `docs/API_CONTRACT.md`.
+
+### AI & external services disclosure (Round 2)
+
+- Runtime (optional, AI mode only): Google AI Studio Gemini API — `gemini-2.5-flash` (primary), `gemini-3.1-flash-lite` (automatic fallback). Rules-only mode makes zero external AI calls. Pasted text is processed in server memory per request; no database, no storage, no auto-send.
+- Build-time: AI coding assistance (OpenCode + AI models) was used during the official build window; all code was reviewed and tested by the team.
+- Libraries: Next.js, React, Tailwind CSS, Zod, Vitest (open-source, respective licenses). ISO/IEC/IEEE 29148-2018 remains a background reference on requirement quality only.
+- `GEMINI_API_KEY` is server-only (`web/.env.local` locally, Vercel Environment Variables in production); never exposed to the client, never committed.
+
+---
+
 ## 1. Understanding of the problem
 
 ### One-line pitch and summary
