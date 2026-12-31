@@ -24,7 +24,11 @@ export async function POST(req: Request): Promise<NextResponse> {
   }
 
   try {
-    const result = await runReview({ text: parsed.data.text, mode: parsed.data.mode });
+    const result = await runReview({
+      text: parsed.data.text,
+      mode: parsed.data.mode,
+      currentPoints: parsed.data.currentPoints,
+    });
     return NextResponse.json(result);
   } catch (e) {
     if (e instanceof InputError) {

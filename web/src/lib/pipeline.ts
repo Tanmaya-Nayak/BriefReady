@@ -9,7 +9,13 @@
  * AI failures NEVER throw to the client: the result is a complete rules-only
  * ReviewResult with meta.modeUsed = 'rules-only-fallback' and a warning.
  */
-import type { LlmStatedItem, ReviewMode, ReviewResult } from './schema';
+import {
+  reviewPointSchema,
+  type LlmStatedItem,
+  type ReviewMode,
+  type ReviewPoint,
+  type ReviewResult,
+} from './schema';
 import { runRules } from './rulesEngine';
 import {
   verifyCandidates,
@@ -76,6 +82,8 @@ const GENERIC_AI_WARNING =
 export interface RunReviewInput {
   text: string;
   mode: ReviewMode;
+  /** Local-mode candidates extracted on-device (re-verified server-side). */
+  currentPoints?: ReviewPoint[];
 }
 
 export async function runReview(input: RunReviewInput): Promise<ReviewResult> {
@@ -85,6 +93,24 @@ export async function runReview(input: RunReviewInput): Promise<ReviewResult> {
 
   // 1. deterministic rules pass — ALWAYS runs
   const rules = runRules(text);
+
+  // Local-mode candidates from the client (validated, then re-verified below)
+  const localCandidates: CandidateInput[] = [];
+  if (mode === 'local') {
+    for (const p of input.currentPoints ?? []) {
+      const r = reviewPointSchema.safeParse(p);
+      if (!r.success) continue;
+      localCandidates.push({
+        point: r.data.point,
+        category: r.data.category,
+        label: r.data.label,
+        quote: r.data.quote,
+        reason: r.data.reason,
+        source: 'rules' as const,
+        fieldKey: r.data.fieldKey,
+      });
+    }
+  }
 
   // 2. AI extraction (AI mode only) with automatic fallback
   let aiItems: LlmStatedItem[] | null = null;
@@ -112,6 +138,7 @@ export async function runReview(input: RunReviewInput): Promise<ReviewResult> {
       source: 'rules' as const,
       fieldKey: c.fieldKey,
     })),
+      ...localCandidates,
     ...(aiItems ?? []).map((i) => ({
       point: i.point,
       category: i.category,
@@ -134,7 +161,11 @@ export async function runReview(input: RunReviewInput): Promise<ReviewResult> {
   const coverage = computeCoverage(points);
 
   const modeUsed: ReviewResult['meta']['modeUsed'] =
-    mode === 'rules-only' ? 'rules-only' : aiItems ? 'ai' : 'rules-only-fallback';
+    mode === 'rules-only' || mode === 'local'
+      ? 'rules-only'
+      : aiItems
+        ? 'ai'
+        : 'rules-only-fallback';
 
   const result: ReviewResult = {
     originalText: text,

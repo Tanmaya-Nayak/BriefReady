@@ -35,7 +35,7 @@ export const missingFieldKeySchema = z.enum([
 ]);
 export type MissingFieldKey = z.infer<typeof missingFieldKeySchema>;
 
-export const reviewModeSchema = z.enum(['ai', 'rules-only']);
+export const reviewModeSchema = z.enum(['ai', 'rules-only', 'local']);
 export type ReviewMode = z.infer<typeof reviewModeSchema>;
 
 // ---------------------------------------------------------------- core shapes
@@ -178,6 +178,8 @@ export type ReplyUpdateResult = z.infer<typeof replyUpdateResultSchema>;
 export const reviewRequestSchema = z.object({
   text: z.string(),
   mode: reviewModeSchema.default('ai'),
+  /** Local-mode candidates extracted on-device; re-verified server-side. */
+  currentPoints: z.array(reviewPointSchema).default([]),
 });
 export type ReviewRequest = z.infer<typeof reviewRequestSchema>;
 

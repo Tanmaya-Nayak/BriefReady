@@ -360,7 +360,11 @@ export async function runReplyMerge(
   });
 
   const modeUsed: ReviewResult['meta']['modeUsed'] =
-    mode === 'rules-only' ? 'rules-only' : aiItems ? 'ai' : 'rules-only-fallback';
+    mode === 'rules-only' || mode === 'local'
+      ? 'rules-only'
+      : aiItems
+        ? 'ai'
+        : 'rules-only-fallback';
 
   if (replyNeedsManualReview.length > 0) {
     changeTrail.push(
