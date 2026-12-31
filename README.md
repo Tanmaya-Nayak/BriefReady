@@ -13,9 +13,11 @@
 
 - **Live demo:** https://briefready-neon-alpha.vercel.app (deployed on Vercel; every push to `main` auto-deploys)
 
-- **Run it:** `cd web && npm install && npm run dev` → API at `POST /api/review` and `POST /api/reply-update`. Tests: `npm run test` (55 backend tests). Typecheck: `npx tsc --noEmit`. Production: `npm run build && npm run start`.
-- **API contract (the UI is built separately against it):** [`docs/API_CONTRACT.md`](docs/API_CONTRACT.md) — shared types, both endpoints, real captured JSON, UI integration notes.
+- **Run it:** `cd web && npm install && npm run dev` → the full product at http://localhost:3000 (UI + `POST /api/review` + `POST /api/reply-update`). Tests: `npm run test` (76 tests — 55 backend + 21 UI). Typecheck: `npx tsc --noEmit`. Production: `npm run build && npm run start`.
+- **API contract (frozen — the UI is built against it):** [`docs/API_CONTRACT.md`](docs/API_CONTRACT.md) — shared types, both endpoints, real captured JSON, UI integration notes.
 - **Backend report:** [`docs/ROUND2_BACKEND_REPORT.md`](docs/ROUND2_BACKEND_REPORT.md) — completed features, tech/implementation details, the documented model change, real test results.
+- **UI/UX report:** [`docs/UI_UX_REPORT.md`](docs/UI_UX_REPORT.md) · **Usability walkthrough:** [`docs/ROUND2_USABILITY_WALKTHROUGH.md`](docs/ROUND2_USABILITY_WALKTHROUGH.md) · **Submission checklist:** [`docs/ROUND2_SUBMISSION.md`](docs/ROUND2_SUBMISSION.md).
+- **Round 2 updated project report:** [`docs/BriefReady_Round2.pdf`](docs/BriefReady_Round2.pdf) / [`docs/BriefReady_Round2.docx`](docs/BriefReady_Round2.docx) (re-themable sources in [`docs/round2_report_src/`](docs/round2_report_src/)).
 - **Round 1 plan:** [`docs/BriefReady_Round1.pdf`](docs/BriefReady_Round1.pdf) / [`docs/BriefReady_Round1.docx`](docs/BriefReady_Round1.docx) and the sections below.
 
 ### Team & Round 2 ownership
@@ -25,7 +27,7 @@
 
 ### AI & external services disclosure (Round 2)
 
-- Runtime (optional, AI mode only): Google AI Studio Gemini API — `gemini-2.5-flash` (primary), `gemini-3.1-flash-lite` (automatic fallback). Rules-only mode makes zero external AI calls. Pasted text is processed in server memory per request; no database, no storage, no auto-send.
+- Runtime (optional, AI mode only): Google AI Studio Gemini API — `gemini-2.5-flash` (primary), `gemini-3.1-flash-lite` (automatic fallback). **Rules mode** and **Local mode** make zero external AI calls (Local extracts on-device in the browser; candidates are re-verified server-side). Pasted text is processed in server memory per request; no database, no storage, no auto-send.
 - Build-time: AI coding assistance (OpenCode + AI models) was used during the official build window; all code was reviewed and tested by the team.
 - Libraries: Next.js, React, Tailwind CSS, Zod, Vitest (open-source, respective licenses). ISO/IEC/IEEE 29148-2018 remains a background reference on requirement quality only.
 - `GEMINI_API_KEY` is server-only (`web/.env.local` locally, Vercel Environment Variables in production); never exposed to the client, never committed.
