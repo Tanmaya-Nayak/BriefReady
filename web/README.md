@@ -1,6 +1,6 @@
 # BriefReady — `web/` (the product)
 
-Next.js 15 (App Router) + TypeScript (strict) + Tailwind CSS + Zod + Vitest. Backend: deterministic rules engine + verification gate + Gemini AI adapter with automatic fallback. UI: built by Sagnik Mukherjee (`src/app/page.tsx`, `src/components/**`, `src/utils/**`) — review dashboard, evidence highlighting, editable brief/checklist, reply diff, coverage scorecard, AI / Local / Rules mode switch.
+Next.js 15 (App Router) + TypeScript (strict) + Tailwind CSS + Zod + Vitest. Backend: deterministic rules engine + verification gate + Gemini AI adapter with automatic fallback. UI: owned by Sagnik Mukherjee (replaces `src/app/page.tsx` placeholder).
 
 **Live demo:** https://briefready-neon-alpha.vercel.app — every push to `main` auto-deploys (GitHub ↔ Vercel integration).
 
@@ -12,7 +12,7 @@ Next.js 15 (App Router) + TypeScript (strict) + Tailwind CSS + Zod + Vitest. Bac
 | React / React DOM | 19.3.1 | UI (Sagnik's half) |
 | TypeScript | 5.9.3 | strict mode |
 | Zod | 3.25.76 | API + LLM-response validation |
-| Vitest | 3.2.7 | 76 tests (55 backend + 21 UI) |
+| Vitest | 3.2.7 | 55 backend tests |
 | Tailwind CSS | 3.4.19 | styling (Sagnik's half) |
 
 ## Setup
@@ -30,7 +30,7 @@ npm run dev                  # http://localhost:3000
 | Script | What it does |
 |---|---|
 | `npm run dev` | dev server |
-| `npm run test` | Vitest suites (76 tests: 55 backend + 21 UI) |
+| `npm run test` | Vitest backend suites (55 tests) |
 | `npm run typecheck` | `tsc --noEmit` |
 | `npm run build` | production build |
 | `npm run start` | serve the production build |
@@ -39,7 +39,7 @@ npm run dev                  # http://localhost:3000
 
 | Endpoint | Body | Returns |
 |---|---|---|
-| `POST /api/review` | `{ text, mode?: 'ai' \| 'rules-only' \| 'local', currentPoints?: ReviewPoint[] }` | `ReviewResult` (points, brief, checklist, questions, coverage, meta) |
+| `POST /api/review` | `{ text, mode?: 'ai' \| 'rules-only' }` | `ReviewResult` (points, brief, checklist, questions, coverage, meta) |
 | `POST /api/reply-update` | `{ originalText, replyText, currentPoints?, mode? }` | `{ review, beforeCoverage, afterCoverage, changes, changeTrail, replyNeedsManualReview }` |
 
 Full contract with real captured JSON: [`../docs/API_CONTRACT.md`](../docs/API_CONTRACT.md).
@@ -50,9 +50,7 @@ paste → input validation → deterministic rules pass (always) → AI extracti
 
 AI failures never produce HTTP 500 — the API falls back to rules-only with `meta.modeUsed: 'rules-only-fallback'`.
 
-**Local mode** (`mode: 'local'`): the deterministic rules engine runs in the browser (`src/utils/localExtractor.ts`) — zero network calls for extraction — and its candidates are sent as `currentPoints` and re-verified server-side through the same quote-verification gate (`meta.modeUsed: 'rules-only'`).
-
-Backend modules: `src/lib/` — `schema.ts` (frozen contract), `samples.ts`, `normalize.ts`, `vagueTerms.ts` (31 terms), `rulesEngine.ts`, `verifier.ts`, `aiAdapter.ts`, `builders.ts`, `coverage.ts`, `replyMerge.ts`, `pipeline.ts`. Routes: `src/app/api/review/`, `src/app/api/reply-update/`. UI: `src/app/page.tsx`, `src/components/**`, `src/utils/**`. Tests: `tests/backend/` (55) + `tests/ui/` (21).
+Backend modules: `src/lib/` — `schema.ts` (frozen contract), `samples.ts`, `normalize.ts`, `vagueTerms.ts` (31 terms), `rulesEngine.ts`, `verifier.ts`, `aiAdapter.ts`, `builders.ts`, `coverage.ts`, `replyMerge.ts`, `pipeline.ts`. Routes: `src/app/api/review/`, `src/app/api/reply-update/`. Tests: `tests/backend/`.
 
 ## Deployment
 

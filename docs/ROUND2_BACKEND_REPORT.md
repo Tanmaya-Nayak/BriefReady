@@ -52,7 +52,7 @@ All claims below were verified by running the commands themselves on the Round 2
 | React / React DOM | 19.3.1 | (UI half owned by Sagnik) |
 | TypeScript | 5.9.3 | strict mode, `tsc --noEmit` → 0 errors |
 | Zod | 3.25.76 | every API input/output boundary + LLM response validation |
-| Vitest | 3.2.7 | 76 tests, 6 files (55 backend + 21 UI, 31 Dec) |
+| Vitest | 3.2.7 | 55 backend tests, 5 files |
 | Tailwind CSS | 3.4.19 | (styling owned by Sagnik) |
 
 ### End-to-end data flow (`runReview`)
@@ -87,8 +87,6 @@ paste → input validation (empty/8,000-char/6,000-char/ non-Latin-ratio checks)
 Test Files  5 passed (5)
      Tests  55 passed (55)
 ```
-
-*(31 Dec: Sagnik's UI suite adds 21 tests in `web/tests/ui/uiLogic.test.ts` → **76/76 total** across 6 files; `npx tsc --noEmit` 0 errors; clean production build — see `docs/UI_UX_REPORT.md` §3.)*
 
 Plus: `npx tsc --noEmit` → 0 errors; `npm run build` → clean production build (routes `/api/review`, `/api/reply-update` registered as dynamic Node handlers).
 
@@ -131,10 +129,10 @@ Round 1 planned the LLM slot as Groq API Free Plan (`openai/gpt-oss-20b`), expli
 
 | Criterion | Pts | Where it is evidenced | Backend status (29 Dec) |
 |---|---|---|---|
-| Core workflow runs end to end | 30 | Full journey live-verified on `https://briefready-neon-alpha.vercel.app`: paste → validation → labeled points with verified quotes (highlighted in the original panel) → editable brief/checklist/questions → reply update with diff/trail → coverage. UI shipped 31 Dec (`web/src/app/page.tsx` + `web/src/components/**`, Sagnik) and auto-deployed; live APIs re-verified 31 Dec (rules 9 ms · AI `gemini-2.5-flash` ~1 s · Local). | ✅ Full journey live (UI + backend) |
-| Technical depth and reliability | 25 | §1–§2 of this report: exact stack versions, end-to-end data flow, Gemini adapter (strict `json_schema`, 15s timeout, two-model fallback), verification gate, 3-mode extraction (AI / Local / Rules), 76/76 Vitest tests (55 backend + 21 UI), `tsc --noEmit` 0 errors, clean build, AI-failure never yields HTTP 500 (rules-only fallback verified with mocked 429/503/garbage + real no-key run). | ✅ Documented and machine-verified; deploy rebuilds automatically from GitHub on every push. |
+| Core workflow runs end to end | 30 | Full journey live-verified on `https://briefready-neon-alpha.vercel.app`: paste → validation → labeled points with verified quotes → brief/checklist/questions → reply update with diff/trail → coverage. `/api/review` + `/api/reply-update` tested by curl after deploy. | ✅ Backend complete. The **in-browser** journey (paste box, panels, buttons) is the UI half — `web/src/app/page.tsx`, owned by Sagnik Mukherjee; the live link shows the documented placeholder until his UI is pushed (auto-deploy on push to `main`). |
+| Technical depth and reliability | 25 | §1–§2 of this report: exact stack versions, end-to-end data flow, Gemini adapter (strict `json_schema`, 15s timeout, two-model fallback), verification gate, 55/55 Vitest tests, `tsc --noEmit` 0 errors, AI-failure never yields HTTP 500 (rules-only fallback verified with mocked 429/503/garbage + real no-key run). | ✅ Documented and machine-verified; deploy rebuilds automatically from GitHub on every push. |
 | Progress against the plan | 20 | §1 maps Round 1 features F1–F8 to delivered backend code with the test/curl proof for each; §3 explains the one direction change (Groq → Gemini) with measured evidence and why it is the better call; deferred items (multi-turn chains) are named with rationale instead of stubbed silently. | ✅ |
-| The three improvements you named | 15 | Named in `README.md` §10 ("Three named improvements: Round 2 and Round 3 targets") — evidence highlighting, client reply update, coverage scorecard — each with a concrete Round 2 delivery **and** a substantial Round 3 target (offset-refresh after edits; full re-verification + visible change trail; coverage validated on the 15-request set). Round 2 level: §1 "The three named improvements — backend share" + `docs/UI_UX_REPORT.md` §1 (UI share) — all three Done, test-verified. | ✅ Named with R2+R3 targets; R2 complete (both halves). R3 targets are planned, not cosmetic. |
-| Usability so far | 10 | UI shipped 31 Dec: welcome card + 3-step mini guide, 4 sample chips, 3-mode switch (AI / Local / Rules), icon+text labels, highlighted quotes, copy feedback + fallback, privacy/About modals, responsive layout; `docs/API_CONTRACT.md` + `docs/ROUND2_USABILITY_WALKTHROUGH.md` give a judge everything needed unaided. | ✅ Live UI + documented walkthrough |
+| The three improvements you named | 15 | Named in `README.md` §10 ("Three named improvements: Round 2 and Round 3 targets") — evidence highlighting, client reply update, coverage scorecard — each with a concrete Round 2 delivery **and** a substantial Round 3 target (offset-refresh after edits; full re-verification + visible change trail; coverage validated on the 15-request set). Backend share of the Round 2 level: §1 "The three named improvements — backend share" (all three Done, test-verified). | ✅ Named with R2+R3 targets; R2 backend half complete. R3 UI halves are planned, not cosmetic. |
+| Usability so far | 10 | `docs/API_CONTRACT.md` gives a judge everything needed to exercise the working part without help (exact request/response JSON, real captured examples, curl walkthrough); honest placeholders and plain-language reasons throughout. | ⚠️ Partial by design: API-level comprehensibility is done; first-run **visual** usability depends on Sagnik's UI. |
 
 **Round 2 submission-requirements coverage (backend half):** functional MVP ✅ (backend live) · public repo ✅ `https://github.com/Tanmaya-Nayak/BriefReady` · deployed link ✅ · architecture + technical decisions ✅ (§2–§3) · APIs/AI models/libraries details ✅ (§2) · user-testing evidence ⏳ (15-request collection in progress; nothing fabricated) · per-member contribution ✅ for Sai (§4 + README role table); **Sagnik's contribution statement and `docs/UI_UX_REPORT.md` remain his to write.**
