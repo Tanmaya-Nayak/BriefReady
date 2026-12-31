@@ -1,3 +1,21 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+body {
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Evidence highlights — visible beyond color alone (shade + bottom border).
+   data-active="true" marks the selected point's quote (stronger). */
+mark {
+  background-color: #fef9c3;
+  border-bottom: 2px solid #eab308;
+  border-radius: 2px;
+  padding: 0 1px;
+}
+
+mark[data-active='true'] {
+  background-color: #fde047;
+  border-bottom-color: #ca8a04;
+}
