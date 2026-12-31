@@ -1,16 +1,24 @@
 'use client';
 
+export type Mode = 'ai' | 'local' | 'rules-only';
+
+const MODES: { value: Mode; label: string; hint: string }[] = [
+  { value: 'ai', label: 'AI', hint: 'Gemini extraction — best quality, text is sent to Google AI Studio' },
+  { value: 'local', label: 'Local', hint: 'On-device extraction — your text never leaves this browser' },
+  { value: 'rules-only', label: 'Rules', hint: 'Server-side deterministic rules — no external AI' },
+];
+
 /**
- * HeaderBar — title, tagline, Rules-only toggle, Privacy & About buttons.
+ * HeaderBar — title, tagline, mode switch (AI / Local / Rules), Privacy & About buttons.
  */
 export default function HeaderBar({
-  rulesOnly,
-  onToggleRulesOnly,
+  mode,
+  onChangeMode,
   onOpenPrivacy,
   onOpenAbout,
 }: {
-  rulesOnly: boolean;
-  onToggleRulesOnly: () => void;
+  mode: Mode;
+  onChangeMode: (mode: Mode) => void;
   onOpenPrivacy: () => void;
   onOpenAbout: () => void;
 }) {
@@ -30,30 +38,30 @@ export default function HeaderBar({
         </div>
 
         <div className="flex items-center gap-3">
-          <button
-            role="switch"
-            aria-checked={rulesOnly}
-            onClick={onToggleRulesOnly}
-            className={`flex items-center gap-2 rounded-full border px-3 py-1.5 text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:ring-indigo-500 ${
-              rulesOnly
-                ? 'border-emerald-300 bg-emerald-50 text-emerald-800'
-                : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-50'
-            }`}
+          <div
+            role="radiogroup"
+            aria-label="Extraction mode"
+            className="flex overflow-hidden rounded-full border border-slate-300 bg-white"
           >
-            <span
-              aria-hidden="true"
-              className={`relative inline-flex h-4 w-7 items-center rounded-full transition-colors ${
-                rulesOnly ? 'bg-emerald-500' : 'bg-slate-300'
-              }`}
-            >
-              <span
-                className={`inline-block h-3 w-3 transform rounded-full bg-white transition-transform ${
-                  rulesOnly ? 'translate-x-3.5' : 'translate-x-0.5'
+            {MODES.map((m) => (
+              <button
+                key={m.value}
+                role="radio"
+                aria-checked={mode === m.value}
+                title={m.hint}
+                onClick={() => onChangeMode(m.value)}
+                className={`px-3.5 py-1.5 text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-inset ${
+                  mode === m.value
+                    ? m.value === 'local'
+                      ? 'bg-emerald-600 text-white'
+                      : 'bg-indigo-600 text-white'
+                    : 'text-slate-600 hover:bg-slate-50'
                 }`}
-              />
-            </span>
-            Rules-only mode: {rulesOnly ? 'ON' : 'OFF'}
-          </button>
+              >
+                {m.label}
+              </button>
+            ))}
+          </div>
           <button
             onClick={onOpenPrivacy}
             className="rounded-full border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50 focus-visible:ring-2 focus-visible:ring-indigo-500"

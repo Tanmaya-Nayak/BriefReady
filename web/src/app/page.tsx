@@ -22,6 +22,7 @@ import {
   deriveChecklistFromPoints,
   deriveSummaryCounts,
 } from '@/utils/uiLogic';
+import { runLocalExtraction } from '@/utils/localExtractor';
 import HeaderBar from '@/components/HeaderBar';
 import RequestInputPanel from '@/components/RequestInputPanel';
 import OriginalRequestPanel from '@/components/OriginalRequestPanel';
@@ -40,13 +41,14 @@ import AboutModal from '@/components/AboutModal';
 import Footer from '@/components/Footer';
 
 const MAX_CHARS = 8000;
+type Mode = 'ai' | 'local' | 'rules-only';
 
 const EMPTY_BRIEF: BriefState = { summary: '', confirmed: [], toBeConfirmed: [] };
 
 export default function Home() {
   // ---- review state ----
   const [inputText, setInputText] = useState('');
-  const [rulesOnly, setRulesOnly] = useState(false);
+  const [mode, setMode] = useState<Mode>('ai');
   const [review, setReview] = useState<ReviewResult | null>(null);
   const [points, setPoints] = useState<ReviewPoint[]>([]);
   const [briefState, setBriefState] = useState<BriefState>(EMPTY_BRIEF);
@@ -69,7 +71,7 @@ export default function Home() {
   const [aboutOpen, setAboutOpen] = useState(false);
 
   // ---- review flow ----
-  const runReview = useCallback(async (text: string, mode: 'ai' | 'rules-only') => {
+  const runReview = useCallback(async (text: string, selectedMode: Mode) => {
     const trimmed = text.trim();
     if (!trimmed) {
       setError('Paste a project request to review.');
@@ -84,10 +86,19 @@ export default function Home() {
     setIsLoading(true);
     setError(null);
     try {
+      // Local mode: extraction runs ENTIRELY on this device (deterministic
+      // rules engine, zero network calls for extraction). The server then
+      // re-verifies the candidates through the same quote-verification gate.
+      const localPoints =
+        selectedMode === 'local' ? runLocalExtraction(text).points : undefined;
       const res = await fetch('/api/review', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ text, mode }),
+        body: JSON.stringify({
+          text,
+          mode: selectedMode,
+          ...(localPoints ? { currentPoints: localPoints } : {}),
+        }),
       });
       const data = await res.json().catch(() => null);
       if (!res.ok) {
@@ -126,7 +137,7 @@ export default function Home() {
   }, []);
 
   const handleSubmit = () => {
-    void runReview(inputText, rulesOnly ? 'rules-only' : 'ai');
+    void runReview(inputText, mode);
   };
 
   const handleClear = () => {
@@ -145,14 +156,13 @@ export default function Home() {
     setEditedLocally(false);
   };
 
-  const toggleRulesOnly = () => {
-    const next = !rulesOnly;
-    setRulesOnly(next);
-    // Auto re-run with the new mode so judges see the effect immediately.
+  const changeMode = (next: Mode) => {
+    setMode(next);
+    // Auto re-run with the new mode so the effect is immediate.
     if (review) {
       void runReview(
         inputText.trim() ? inputText : review.originalText,
-        next ? 'rules-only' : 'ai',
+        next,
       );
     }
   };
@@ -206,7 +216,7 @@ export default function Home() {
           originalText: review.originalText,
           replyText: reply,
           currentPoints: points, // respects any label edits the user made
-          mode: rulesOnly ? 'rules-only' : 'ai',
+          mode,
         }),
       });
       const data = await res.json().catch(() => null);
@@ -299,8 +309,8 @@ export default function Home() {
   return (
     <div className="flex min-h-screen flex-col bg-slate-50">
       <HeaderBar
-        rulesOnly={rulesOnly}
-        onToggleRulesOnly={toggleRulesOnly}
+        mode={mode}
+        onChangeMode={changeMode}
         onOpenPrivacy={() => setPrivacyOpen(true)}
         onOpenAbout={() => setAboutOpen(true)}
       />
@@ -342,7 +352,7 @@ export default function Home() {
           onClear={handleClear}
           isLoading={isLoading}
           error={error}
-          aiMode={!rulesOnly}
+          mode={mode}
         />
 
         {review && liveCounts && liveCoverage && (

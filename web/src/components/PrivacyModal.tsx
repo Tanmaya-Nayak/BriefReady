@@ -19,8 +19,14 @@ export default function PrivacyModal({ onClose }: { onClose: () => void }) {
         for extraction.
       </p>
       <p>
-        <strong>Rules-only mode ON:</strong> your text goes only to the BriefReady
-        server — zero external AI calls.
+        <strong>Local mode:</strong> extraction runs entirely in your browser — your text
+        is processed on this device and never sent for AI extraction. (The review result
+        is still assembled on the BriefReady server for quote verification; no external
+        AI is called.)
+      </p>
+      <p>
+        <strong>Rules-only mode:</strong> your text goes only to the BriefReady server —
+        zero external AI calls.
       </p>
       <p>
         <strong>No auto-send:</strong> nothing is ever sent to a client automatically.

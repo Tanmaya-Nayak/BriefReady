@@ -65,7 +65,9 @@ export default function SummaryBar({
           )}
           {meta.modeUsed === 'rules-only' && (
             <span className="rounded-full border border-slate-300 bg-slate-100 px-3 py-1 text-xs font-medium text-slate-700">
-              Rules-only mode · no external AI called
+              {meta.modeRequested === 'local'
+                ? 'Local mode · extracted on-device · no external AI called'
+                : 'Rules-only mode · no external AI called'}
             </span>
           )}
           <span className="text-xs text-slate-400">

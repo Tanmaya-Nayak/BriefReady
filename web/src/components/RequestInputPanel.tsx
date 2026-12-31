@@ -16,7 +16,7 @@ export default function RequestInputPanel({
   onClear,
   isLoading,
   error,
-  aiMode,
+  mode,
 }: {
   inputText: string;
   onInputChange: (text: string) => void;
@@ -24,7 +24,7 @@ export default function RequestInputPanel({
   onClear: () => void;
   isLoading: boolean;
   error: string | null;
-  aiMode: boolean;
+  mode: 'ai' | 'local' | 'rules-only';
 }) {
   const [touched, setTouched] = useState(false);
   const trimmed = inputText.trim();
@@ -123,9 +123,19 @@ export default function RequestInputPanel({
         >
           Clear
         </button>
-        {isLoading && aiMode && (
+        {isLoading && mode === 'ai' && (
           <span className="text-xs text-slate-500" aria-live="polite">
             AI extraction usually takes 3–8 seconds
+          </span>
+        )}
+        {isLoading && mode === 'local' && (
+          <span className="text-xs text-emerald-700" aria-live="polite">
+            🔒 Extracting on this device — your text never leaves the browser
+          </span>
+        )}
+        {isLoading && mode === 'rules-only' && (
+          <span className="text-xs text-slate-500" aria-live="polite">
+            Deterministic rules — no external AI called
           </span>
         )}
       </div>
