@@ -14,7 +14,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={inter.variable} data-theme="midnight">
+    <html lang="en" className={inter.variable} data-theme="synthwave">
       <body>{children}</body>
     </html>
   );

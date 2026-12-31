@@ -4,7 +4,11 @@ export type Mode = 'ai' | 'local';
 
 const MODES: { value: Mode; label: string; hint: string }[] = [
   { value: 'ai', label: 'AI', hint: 'Gemini extraction — best quality, text is sent to Google AI Studio' },
-  { value: 'local', label: 'Local', hint: 'On-device extraction — your text never leaves this browser' },
+  {
+    value: 'local',
+    label: 'Local',
+    hint: 'In-browser extraction + server quote verification — no external AI is called',
+  },
 ];
 
 /**
@@ -36,11 +40,11 @@ export default function HeaderBar({
           </p>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
           <div
             role="radiogroup"
             aria-label="Extraction mode"
-            className="flex overflow-hidden rounded-full border border-slate-300 bg-white"
+            className="flex shrink-0 overflow-hidden rounded-full border border-slate-300 bg-white"
           >
             {MODES.map((m) => (
               <button
@@ -49,7 +53,7 @@ export default function HeaderBar({
                 aria-checked={mode === m.value}
                 title={m.hint}
                 onClick={() => onChangeMode(m.value)}
-                className={`px-3.5 py-1.5 text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-inset ${
+                className={`whitespace-nowrap px-3.5 py-1.5 text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-inset ${
                   mode === m.value
                     ? m.value === 'local'
                       ? 'bg-emerald-600 text-white'
@@ -63,13 +67,13 @@ export default function HeaderBar({
           </div>
           <button
             onClick={onOpenPrivacy}
-            className="rounded-full border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50 focus-visible:ring-2 focus-visible:ring-indigo-500"
+            className="shrink-0 whitespace-nowrap rounded-full border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50 focus-visible:ring-2 focus-visible:ring-indigo-500"
           >
             Privacy note
           </button>
           <button
             onClick={onOpenAbout}
-            className="rounded-full border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50 focus-visible:ring-2 focus-visible:ring-indigo-500"
+            className="shrink-0 whitespace-nowrap rounded-full border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50 focus-visible:ring-2 focus-visible:ring-indigo-500"
           >
             About &amp; AI disclosure
           </button>

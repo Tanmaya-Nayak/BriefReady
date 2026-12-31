@@ -6,6 +6,14 @@ import { SAMPLES } from '@/lib/samples';
 const MAX_CHARS = 8000;
 const SOFT_WARN = 6000;
 
+/** Short, readable display text for the sample request buttons (UI-only). */
+const SAMPLE_META: Record<string, { title: string; hint: string }> = {
+  bakery: { title: 'Bakery (vague)', hint: 'Casual request with soft scope' },
+  negation: { title: 'Negation & dates', hint: 'Hard deadline and exclusions' },
+  contradiction: { title: 'Contradiction', hint: 'Conflicting urgency and budget' },
+  detailed: { title: 'Detailed brief', hint: 'Full scope, dates, budget, sign-off' },
+};
+
 /**
  * RequestInputPanel — paste area, sample chips, primary Review action.
  */
@@ -46,19 +54,34 @@ export default function RequestInputPanel({
         </span>
       </div>
 
-      <p className="mb-2 text-xs text-slate-500">
-        Try a sample:
+      <p className="mb-2 text-xs font-medium text-slate-600">
+        Start with a sample request:
       </p>
-      <div className="mb-3 flex flex-wrap gap-2">
-        {SAMPLES.map((s) => (
-          <button
-            key={s.id}
-            onClick={() => onInputChange(s.text)}
-            className="rounded-full border border-indigo-200 bg-indigo-50 px-3 py-1 text-xs font-medium text-indigo-700 hover:bg-indigo-100 focus-visible:ring-2 focus-visible:ring-indigo-500"
-          >
-            {s.label}
-          </button>
-        ))}
+      <div className="mb-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+        {SAMPLES.map((s) => {
+          const meta = SAMPLE_META[s.id] ?? {
+            title: s.label.replace(/^Sample:\s*/i, ''),
+            hint: 'Load this sample request',
+          };
+          const isActive = trimmed === s.text.trim();
+          return (
+            <button
+              key={s.id}
+              type="button"
+              onClick={() => onInputChange(s.text)}
+              aria-pressed={isActive}
+              title={`Load sample: ${meta.title}`}
+              className="sample-chip rounded-lg px-3 py-2.5 text-left"
+            >
+              <span className="sample-chip-title block text-xs font-semibold">
+                {meta.title}
+              </span>
+              <span className="sample-chip-hint mt-0.5 block text-[11px] leading-snug">
+                {meta.hint}
+              </span>
+            </button>
+          );
+        })}
       </div>
 
       <textarea

@@ -94,7 +94,7 @@ export default function ReplyUpdatePanel({
           onClick={() => onReplyTextChange(SAMPLE_REPLY.text)}
           className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 focus-visible:ring-2 focus-visible:ring-indigo-500"
         >
-          Load sample client reply
+          Load sample reply
         </button>
         <button
           onClick={onApply}
