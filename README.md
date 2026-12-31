@@ -184,6 +184,8 @@ BriefReady is a web app where a user pastes one project request. The app shows t
 
 ### Main screen (simple wireframe)
 
+> **Evolution note (31 Dec, Round 2):** the shipped UI replaced the Round 1 wireframe's single `Rules-only mode: ON/OFF` toggle with a **3-mode segmented switch — AI / Local / Rules**. Local mode extracts on-device (zero network calls for extraction) with server-side re-verification; see `docs/UI_UX_REPORT.md` §1 and §6.
+
 ```text
 +----------------------------------------------------------------------------------+
 | BriefReady                            [Rules-only mode: ON/OFF] [Privacy note]   |
