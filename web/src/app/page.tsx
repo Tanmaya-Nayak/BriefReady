@@ -24,6 +24,8 @@ import {
 } from '@/utils/uiLogic';
 import { runLocalExtraction } from '@/utils/localExtractor';
 import HeaderBar from '@/components/HeaderBar';
+import ApiKeySection from '@/components/ApiKeySection';
+import ThemeControls from '@/components/ThemeControls';
 import RequestInputPanel from '@/components/RequestInputPanel';
 import OriginalRequestPanel from '@/components/OriginalRequestPanel';
 import SummaryBar from '@/components/SummaryBar';
@@ -41,7 +43,7 @@ import AboutModal from '@/components/AboutModal';
 import Footer from '@/components/Footer';
 
 const MAX_CHARS = 8000;
-type Mode = 'ai' | 'local' | 'rules-only';
+type Mode = 'ai' | 'local';
 
 const EMPTY_BRIEF: BriefState = { summary: '', confirmed: [], toBeConfirmed: [] };
 
@@ -49,6 +51,7 @@ export default function Home() {
   // ---- review state ----
   const [inputText, setInputText] = useState('');
   const [mode, setMode] = useState<Mode>('ai');
+  const [apiKey, setApiKey] = useState('');
   const [review, setReview] = useState<ReviewResult | null>(null);
   const [points, setPoints] = useState<ReviewPoint[]>([]);
   const [briefState, setBriefState] = useState<BriefState>(EMPTY_BRIEF);
@@ -69,6 +72,26 @@ export default function Home() {
   // ---- modals ----
   const [privacyOpen, setPrivacyOpen] = useState(false);
   const [aboutOpen, setAboutOpen] = useState(false);
+
+  // ---- optional user-supplied Gemini API key (stored in this browser only) ----
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem('briefready_gemini_key');
+      if (saved) setApiKey(saved);
+    } catch {
+      /* localStorage unavailable */
+    }
+  }, []);
+
+  const updateApiKey = (value: string) => {
+    setApiKey(value);
+    try {
+      if (value) localStorage.setItem('briefready_gemini_key', value);
+      else localStorage.removeItem('briefready_gemini_key');
+    } catch {
+      /* ignore */
+    }
+  };
 
   // ---- review flow ----
   const runReview = useCallback(async (text: string, selectedMode: Mode) => {
@@ -98,6 +121,7 @@ export default function Home() {
           text,
           mode: selectedMode,
           ...(localPoints ? { currentPoints: localPoints } : {}),
+          ...(selectedMode === 'ai' && apiKey.trim() ? { apiKey: apiKey.trim() } : {}),
         }),
       });
       const data = await res.json().catch(() => null);
@@ -134,7 +158,7 @@ export default function Home() {
     } finally {
       setIsLoading(false);
     }
-  }, []);
+  }, [apiKey]);
 
   const handleSubmit = () => {
     void runReview(inputText, mode);
@@ -217,6 +241,7 @@ export default function Home() {
           replyText: reply,
           currentPoints: points, // respects any label edits the user made
           mode,
+          ...(mode === 'ai' && apiKey.trim() ? { apiKey: apiKey.trim() } : {}),
         }),
       });
       const data = await res.json().catch(() => null);
@@ -307,7 +332,7 @@ export default function Home() {
     : null;
 
   return (
-    <div className="flex min-h-screen flex-col bg-slate-50">
+    <div className="flex min-h-screen flex-col">
       <HeaderBar
         mode={mode}
         onChangeMode={changeMode}
@@ -316,6 +341,13 @@ export default function Home() {
       />
 
       <main className="mx-auto w-full max-w-7xl flex-1 space-y-6 px-4 py-8">
+        <div className="flex flex-wrap items-start gap-3">
+          <div className="min-w-[280px] flex-1">
+            <ApiKeySection apiKey={apiKey} onChange={updateApiKey} />
+          </div>
+          <ThemeControls />
+        </div>
+
         {!review && (
           <section
             aria-labelledby="welcome-heading"

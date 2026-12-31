@@ -1,15 +1,14 @@
 'use client';
 
-export type Mode = 'ai' | 'local' | 'rules-only';
+export type Mode = 'ai' | 'local';
 
 const MODES: { value: Mode; label: string; hint: string }[] = [
   { value: 'ai', label: 'AI', hint: 'Gemini extraction — best quality, text is sent to Google AI Studio' },
   { value: 'local', label: 'Local', hint: 'On-device extraction — your text never leaves this browser' },
-  { value: 'rules-only', label: 'Rules', hint: 'Server-side deterministic rules — no external AI' },
 ];
 
 /**
- * HeaderBar — title, tagline, mode switch (AI / Local / Rules), Privacy & About buttons.
+ * HeaderBar — title, tagline, mode switch (AI / Local), Privacy & About buttons.
  */
 export default function HeaderBar({
   mode,

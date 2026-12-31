@@ -46,6 +46,8 @@ export interface ReplyMergeInput {
   /** Current UI points (respects user edits). Empty → baseline review of originalText. */
   currentPoints: ReviewPoint[];
   mode: ReviewMode;
+  /** Optional user-supplied Gemini API key (AI mode only). */
+  apiKey?: string;
 }
 
 const GENERIC_AI_WARNING =
@@ -133,7 +135,7 @@ export async function runReplyMerge(
   let warning: string | undefined;
   if (mode === 'ai') {
     try {
-      const res = await extractStatedPoints(replyText, 'reply');
+      const res = await extractStatedPoints(replyText, 'reply', input.apiKey);
       aiItems = res.items;
       modelUsed = res.modelUsed;
     } catch (e) {

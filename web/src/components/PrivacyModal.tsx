@@ -25,8 +25,9 @@ export default function PrivacyModal({ onClose }: { onClose: () => void }) {
         AI is called.)
       </p>
       <p>
-        <strong>Rules-only mode:</strong> your text goes only to the BriefReady server —
-        zero external AI calls.
+        <strong>Your own API key (optional):</strong> if you add a Gemini key in the key
+        section, it is stored only in this browser and sent with your AI-mode requests —
+        never saved on our server.
       </p>
       <p>
         <strong>No auto-send:</strong> nothing is ever sent to a client automatically.

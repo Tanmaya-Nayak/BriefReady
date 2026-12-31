@@ -84,6 +84,8 @@ export interface RunReviewInput {
   mode: ReviewMode;
   /** Local-mode candidates extracted on-device (re-verified server-side). */
   currentPoints?: ReviewPoint[];
+  /** Optional user-supplied Gemini API key (AI mode only). */
+  apiKey?: string;
 }
 
 export async function runReview(input: RunReviewInput): Promise<ReviewResult> {
@@ -118,7 +120,7 @@ export async function runReview(input: RunReviewInput): Promise<ReviewResult> {
   let warning: string | undefined;
   if (mode === 'ai') {
     try {
-      const res = await extractStatedPoints(text, 'initial');
+      const res = await extractStatedPoints(text, 'initial', input.apiKey);
       aiItems = res.items;
       modelUsed = res.modelUsed;
     } catch (e) {

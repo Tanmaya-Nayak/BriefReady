@@ -2,9 +2,45 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ---- Theme: accent colour + gradient background (set by ThemeControls) ---- */
+:root {
+  --accent: #4f46e5;
+  --accent-strong: #4338ca;
+  --accent-soft: #eef2ff;
+  --accent-soft-strong: #e0e7ff;
+  --accent-border: #c7d2fe;
+  --accent-border-strong: #a5b4fc;
+  --accent-ring: #6366f1;
+  --accent-text: #312e81;
+  --bg-gradient: linear-gradient(180deg, #f8fafc 0%, #eef2f7 100%);
+}
+
 body {
   font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  background: var(--bg-gradient);
+  background-attachment: fixed;
+  min-height: 100vh;
 }
+
+/* Map the existing indigo utilities to the chosen accent colour. */
+html[data-accent] .bg-indigo-600 { background-color: var(--accent); }
+html[data-accent] .hover\:bg-indigo-700:hover { background-color: var(--accent-strong); }
+html[data-accent] .bg-indigo-500 { background-color: var(--accent-ring); }
+html[data-accent] .bg-indigo-50 { background-color: var(--accent-soft); }
+html[data-accent] .hover\:bg-indigo-100:hover { background-color: var(--accent-soft-strong); }
+html[data-accent] .text-indigo-600 { color: var(--accent); }
+html[data-accent] .text-indigo-700 { color: var(--accent-strong); }
+html[data-accent] .text-indigo-900 { color: var(--accent-text); }
+html[data-accent] .hover\:text-indigo-900:hover { color: var(--accent-text); }
+html[data-accent] .border-indigo-200 { border-color: var(--accent-border); }
+html[data-accent] .border-indigo-300 { border-color: var(--accent-border-strong); }
+html[data-accent] .border-indigo-500 { border-color: var(--accent); }
+html[data-accent] .focus\:border-indigo-500:focus { border-color: var(--accent); }
+html[data-accent] .focus\:ring-indigo-200:focus { --tw-ring-color: var(--accent-border); }
+html[data-accent] .focus\:ring-indigo-300:focus { --tw-ring-color: var(--accent-border-strong); }
+html[data-accent] .focus\:ring-indigo-500:focus { --tw-ring-color: var(--accent); }
+html[data-accent] .focus-visible\:ring-indigo-500:focus-visible { --tw-ring-color: var(--accent); }
+html[data-accent] .ring-indigo-200 { --tw-ring-color: var(--accent-border); }
 
 /* Evidence highlights — visible beyond color alone (shade + bottom border).
    data-active="true" marks the selected point's quote (stronger). */

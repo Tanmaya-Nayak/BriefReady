@@ -29,6 +29,7 @@ export async function POST(req: Request): Promise<NextResponse> {
       replyText: parsed.data.replyText,
       currentPoints: parsed.data.currentPoints,
       mode: parsed.data.mode,
+      apiKey: parsed.data.apiKey,
     });
     return NextResponse.json(result);
   } catch (e) {

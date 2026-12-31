@@ -180,6 +180,8 @@ export const reviewRequestSchema = z.object({
   mode: reviewModeSchema.default('ai'),
   /** Local-mode candidates extracted on-device; re-verified server-side. */
   currentPoints: z.array(reviewPointSchema).default([]),
+  /** Optional user-supplied Gemini API key (AI mode only; never logged or returned). */
+  apiKey: z.string().trim().max(200).optional(),
 });
 export type ReviewRequest = z.infer<typeof reviewRequestSchema>;
 
@@ -189,6 +191,8 @@ export const replyUpdateRequestSchema = z.object({
   /** Current UI points (respects user label edits). Omitted → baseline from originalText. */
   currentPoints: z.array(reviewPointSchema).default([]),
   mode: reviewModeSchema.default('ai'),
+  /** Optional user-supplied Gemini API key (AI mode only; never logged or returned). */
+  apiKey: z.string().trim().max(200).optional(),
 });
 export type ReplyUpdateRequest = z.infer<typeof replyUpdateRequestSchema>;
 

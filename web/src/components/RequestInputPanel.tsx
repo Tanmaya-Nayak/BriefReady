@@ -24,7 +24,7 @@ export default function RequestInputPanel({
   onClear: () => void;
   isLoading: boolean;
   error: string | null;
-  mode: 'ai' | 'local' | 'rules-only';
+  mode: 'ai' | 'local';
 }) {
   const [touched, setTouched] = useState(false);
   const trimmed = inputText.trim();
@@ -131,11 +131,6 @@ export default function RequestInputPanel({
         {isLoading && mode === 'local' && (
           <span className="text-xs text-emerald-700" aria-live="polite">
             🔒 Extracting on this device — your text never leaves the browser
-          </span>
-        )}
-        {isLoading && mode === 'rules-only' && (
-          <span className="text-xs text-slate-500" aria-live="polite">
-            Deterministic rules — no external AI called
           </span>
         )}
       </div>

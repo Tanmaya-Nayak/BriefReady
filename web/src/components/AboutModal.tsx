@@ -42,7 +42,7 @@ export default function AboutModal({ onClose }: { onClose: () => void }) {
         <strong>AI models in the product:</strong>{' '}
         <code className="rounded bg-slate-100 px-1">gemini-2.5-flash</code> (primary) and{' '}
         <code className="rounded bg-slate-100 px-1">gemini-3.1-flash-lite</code> (fallback)
-        via the Google AI Studio API when AI mode is on. Rules-only mode makes zero
+        via the Google AI Studio API when AI mode is on. Local mode makes zero
         external AI calls.
       </p>
       <p>

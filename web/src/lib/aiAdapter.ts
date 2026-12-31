@@ -6,8 +6,9 @@
  * (reasoning_effort: low). Fallback: gemini-3.1-flash-lite (no
  * reasoning_effort). 15s AbortController timeout per attempt.
  *
- * The key is read from process.env.GEMINI_API_KEY at call time, is never
- * logged, never returned, and never appears in error messages.
+ * The key is taken from the optional user-supplied key (request body) if
+ * present, else process.env.GEMINI_API_KEY at call time; it is never logged,
+ * never returned, and never appears in error messages.
  */
 import {
   LLM_JSON_SCHEMA,
@@ -121,8 +122,9 @@ async function callGemini(opts: AttemptOptions): Promise<LlmStatedItem[]> {
 export async function extractStatedPoints(
   text: string,
   _track: 'initial' | 'reply',
+  apiKeyOverride?: string,
 ): Promise<AiExtractionResult> {
-  const apiKey = process.env.GEMINI_API_KEY?.trim();
+  const apiKey = apiKeyOverride?.trim() || process.env.GEMINI_API_KEY?.trim();
   if (!apiKey) {
     throw new AIFallbackError(
       'AI key not configured — showing rules-only result. Review items manually.',
