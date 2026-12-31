@@ -3,238 +3,114 @@
 import { useEffect, useState } from 'react';
 
 /**
- * ThemeControls — accent colour + gradient background picker (persisted in
- * localStorage). Applies CSS variables on <html>; globals.css maps the
- * existing indigo utilities to --accent so no component classes change.
+ * ThemeControls — one option changes the whole theme (accent colour +
+ * background gradient + surfaces). Five dark/neon themes; the choice is
+ * persisted in localStorage and applied via data-theme on <html> so the
+ * CSS variables in globals.css restyle every component.
  */
 
-type AccentKey = 'indigo' | 'emerald' | 'rose' | 'amber' | 'violet';
-type BackgroundKey = 'mist' | 'warm' | 'mint' | 'dusk' | 'blush';
+type ThemeKey = 'midnight' | 'cyberpunk' | 'neon' | 'synthwave' | 'ocean';
 
-interface AccentOption {
-  key: AccentKey;
+interface ThemeOption {
+  key: ThemeKey;
   label: string;
-  swatch: string;
-  vars: Record<string, string>;
+  hint: string;
+  /** Preview swatch for the picker button. */
+  preview: string;
 }
 
-interface BackgroundOption {
-  key: BackgroundKey;
-  label: string;
-  swatch: string;
-  gradient: string;
-}
-
-const ACCENTS: AccentOption[] = [
+const THEMES: ThemeOption[] = [
   {
-    key: 'indigo',
-    label: 'Indigo',
-    swatch: '#4f46e5',
-    vars: {
-      '--accent': '#4f46e5',
-      '--accent-strong': '#4338ca',
-      '--accent-soft': '#eef2ff',
-      '--accent-soft-strong': '#e0e7ff',
-      '--accent-border': '#c7d2fe',
-      '--accent-border-strong': '#a5b4fc',
-      '--accent-ring': '#6366f1',
-      '--accent-text': '#312e81',
-    },
+    key: 'midnight',
+    label: 'Midnight',
+    hint: 'Deep navy with bright blue accent',
+    preview: 'linear-gradient(135deg, #060b16 0%, #0b1a33 50%, #081527 100%)',
   },
   {
-    key: 'emerald',
-    label: 'Emerald',
-    swatch: '#059669',
-    vars: {
-      '--accent': '#059669',
-      '--accent-strong': '#047857',
-      '--accent-soft': '#ecfdf5',
-      '--accent-soft-strong': '#d1fae5',
-      '--accent-border': '#a7f3d0',
-      '--accent-border-strong': '#6ee7b7',
-      '--accent-ring': '#10b981',
-      '--accent-text': '#064e3b',
-    },
+    key: 'cyberpunk',
+    label: 'Cyberpunk',
+    hint: 'Hot magenta on deep violet',
+    preview: 'linear-gradient(135deg, #0b0418 0%, #23093f 50%, #2a0b33 100%)',
   },
   {
-    key: 'rose',
-    label: 'Rose',
-    swatch: '#e11d48',
-    vars: {
-      '--accent': '#e11d48',
-      '--accent-strong': '#be123c',
-      '--accent-soft': '#fff1f2',
-      '--accent-soft-strong': '#ffe4e6',
-      '--accent-border': '#fecdd3',
-      '--accent-border-strong': '#fda4af',
-      '--accent-ring': '#f43f5e',
-      '--accent-text': '#881337',
-    },
+    key: 'neon',
+    label: 'Neon',
+    hint: 'Bright green on near-black',
+    preview: 'linear-gradient(135deg, #02110a 0%, #052615 50%, #031a0f 100%)',
   },
   {
-    key: 'amber',
-    label: 'Amber',
-    swatch: '#d97706',
-    vars: {
-      '--accent': '#d97706',
-      '--accent-strong': '#b45309',
-      '--accent-soft': '#fffbeb',
-      '--accent-soft-strong': '#fef3c7',
-      '--accent-border': '#fde68a',
-      '--accent-border-strong': '#fcd34d',
-      '--accent-ring': '#f59e0b',
-      '--accent-text': '#78350f',
-    },
+    key: 'synthwave',
+    label: 'Synthwave',
+    hint: 'Orange on dark violet',
+    preview: 'linear-gradient(135deg, #150726 0%, #2b0f4a 50%, #3d1238 100%)',
   },
   {
-    key: 'violet',
-    label: 'Violet',
-    swatch: '#7c3aed',
-    vars: {
-      '--accent': '#7c3aed',
-      '--accent-strong': '#6d28d9',
-      '--accent-soft': '#f5f3ff',
-      '--accent-soft-strong': '#ede9fe',
-      '--accent-border': '#ddd6fe',
-      '--accent-border-strong': '#c4b5fd',
-      '--accent-ring': '#8b5cf6',
-      '--accent-text': '#4c1d95',
-    },
+    key: 'ocean',
+    label: 'Ocean',
+    hint: 'Teal on deep blue-green',
+    preview: 'linear-gradient(135deg, #021418 0%, #042c33 50%, #021e26 100%)',
   },
 ];
 
-const BACKGROUNDS: BackgroundOption[] = [
-  {
-    key: 'mist',
-    label: 'Mist',
-    swatch: '#eef2f7',
-    gradient: 'linear-gradient(180deg, #f8fafc 0%, #eef2f7 100%)',
-  },
-  {
-    key: 'warm',
-    label: 'Warm',
-    swatch: '#ffedd5',
-    gradient: 'linear-gradient(135deg, #fff7ed 0%, #ffedd5 50%, #fef3c7 100%)',
-  },
-  {
-    key: 'mint',
-    label: 'Mint',
-    swatch: '#d1fae5',
-    gradient: 'linear-gradient(135deg, #ecfdf5 0%, #d1fae5 50%, #f0fdfa 100%)',
-  },
-  {
-    key: 'dusk',
-    label: 'Dusk',
-    swatch: '#e0e7ff',
-    gradient: 'linear-gradient(135deg, #eef2ff 0%, #e0e7ff 50%, #f5f3ff 100%)',
-  },
-  {
-    key: 'blush',
-    label: 'Blush',
-    swatch: '#ffe4e6',
-    gradient: 'linear-gradient(135deg, #fff1f2 0%, #ffe4e6 50%, #fdf2f8 100%)',
-  },
-];
-
-const ACCENT_STORAGE = 'briefready_accent';
-const BG_STORAGE = 'briefready_bg';
-
-function applyAccent(key: AccentKey) {
-  const opt = ACCENTS.find((a) => a.key === key) ?? ACCENTS[0];
-  const root = document.documentElement;
-  root.setAttribute('data-accent', opt.key);
-  for (const [name, value] of Object.entries(opt.vars)) {
-    root.style.setProperty(name, value);
-  }
-}
-
-function applyBackground(key: BackgroundKey) {
-  const opt = BACKGROUNDS.find((b) => b.key === key) ?? BACKGROUNDS[0];
-  document.documentElement.style.setProperty('--bg-gradient', opt.gradient);
-}
+const STORAGE_THEME = 'briefready_theme';
 
 export default function ThemeControls() {
-  const [accent, setAccent] = useState<AccentKey>('indigo');
-  const [bg, setBg] = useState<BackgroundKey>('mist');
+  const [theme, setTheme] = useState<ThemeKey>('midnight');
 
-  // Load saved choices once on mount.
+  // Load the saved theme once on mount.
   useEffect(() => {
     try {
-      const savedAccent = localStorage.getItem(ACCENT_STORAGE);
-      const savedBg = localStorage.getItem(BG_STORAGE);
-      if (savedAccent && ACCENTS.some((a) => a.key === savedAccent)) {
-        setAccent(savedAccent as AccentKey);
-      }
-      if (savedBg && BACKGROUNDS.some((b) => b.key === savedBg)) {
-        setBg(savedBg as BackgroundKey);
+      const saved = localStorage.getItem(STORAGE_THEME);
+      if (saved && THEMES.some((t) => t.key === saved)) {
+        setTheme(saved as ThemeKey);
       }
     } catch {
-      /* localStorage unavailable — keep defaults */
+      /* localStorage unavailable — keep default */
     }
   }, []);
 
   // Apply + persist on every change (including the initial default).
   useEffect(() => {
-    applyAccent(accent);
+    document.documentElement.setAttribute('data-theme', theme);
     try {
-      localStorage.setItem(ACCENT_STORAGE, accent);
+      localStorage.setItem(STORAGE_THEME, theme);
     } catch {
       /* ignore */
     }
-  }, [accent]);
-
-  useEffect(() => {
-    applyBackground(bg);
-    try {
-      localStorage.setItem(BG_STORAGE, bg);
-    } catch {
-      /* ignore */
-    }
-  }, [bg]);
+  }, [theme]);
 
   return (
     <details className="rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm shadow-sm">
       <summary className="cursor-pointer select-none font-medium text-slate-700">
         Theme
       </summary>
-      <div className="mt-3 space-y-3">
-        <div>
-          <p className="mb-1.5 text-xs font-medium text-slate-500">Accent colour</p>
-          <div className="flex flex-wrap gap-2" role="group" aria-label="Accent colour">
-            {ACCENTS.map((a) => (
-              <button
-                key={a.key}
-                type="button"
-                onClick={() => setAccent(a.key)}
-                aria-label={`${a.label} accent`}
-                aria-pressed={accent === a.key}
-                title={a.label}
-                className={`h-6 w-6 rounded-full border-2 ${
-                  accent === a.key ? 'border-slate-900' : 'border-transparent'
-                } focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-700`}
-                style={{ backgroundColor: a.swatch }}
+      <div className="mt-3">
+        <p className="mb-2 text-xs text-slate-500">
+          One choice sets the accent colour and the background gradient together.
+        </p>
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
+          {THEMES.map((t) => (
+            <button
+              key={t.key}
+              type="button"
+              onClick={() => setTheme(t.key)}
+              aria-pressed={theme === t.key}
+              aria-label={`${t.label} theme — ${t.hint}`}
+              title={t.hint}
+              className="flex flex-col items-center gap-1.5 rounded-lg px-2 py-2 text-xs font-medium text-[var(--text-strong)]"
+              style={{ background: t.preview }}
+            >
+              <span
+                aria-hidden="true"
+                className="h-3.5 w-3.5 rounded-full"
+                style={{
+                  background: 'var(--accent-bright)',
+                  boxShadow: '0 0 8px var(--accent-glow)',
+                }}
               />
-            ))}
-          </div>
-        </div>
-        <div>
-          <p className="mb-1.5 text-xs font-medium text-slate-500">Background gradient</p>
-          <div className="flex flex-wrap gap-2" role="group" aria-label="Background gradient">
-            {BACKGROUNDS.map((b) => (
-              <button
-                key={b.key}
-                type="button"
-                onClick={() => setBg(b.key)}
-                aria-label={`${b.label} background`}
-                aria-pressed={bg === b.key}
-                title={b.label}
-                className={`h-6 w-10 rounded-md border-2 ${
-                  bg === b.key ? 'border-slate-900' : 'border-slate-200'
-                } focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-700`}
-                style={{ background: b.gradient }}
-              />
-            ))}
-          </div>
+              {t.label}
+            </button>
+          ))}
         </div>
       </div>
     </details>

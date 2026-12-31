@@ -2,48 +2,363 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ---- Theme: accent colour + gradient background (set by ThemeControls) ---- */
+/* ============================================================
+   THEME SYSTEM — one option changes the whole theme:
+   accent colour + background gradient + surfaces + text + borders.
+   Default: Midnight. Options: Midnight, Cyberpunk, Neon,
+   Synthwave, Ocean (see ThemeControls).
+   ============================================================ */
+
 :root {
-  --accent: #4f46e5;
-  --accent-strong: #4338ca;
-  --accent-soft: #eef2ff;
-  --accent-soft-strong: #e0e7ff;
-  --accent-border: #c7d2fe;
-  --accent-border-strong: #a5b4fc;
-  --accent-ring: #6366f1;
-  --accent-text: #312e81;
-  --bg-gradient: linear-gradient(180deg, #f8fafc 0%, #eef2f7 100%);
+  color-scheme: dark;
+
+  /* ---- Midnight (default) ---- */
+  --bg-gradient: linear-gradient(160deg, #060b16 0%, #0b1a33 45%, #081527 100%);
+  --bg-solid: #070e1c;
+  --surface: #0d1a2f;
+  --surface-2: #0a1526;
+  --surface-3: #14243f;
+  --surface-4: #1b2f50;
+  --surface-5: #243c63;
+  --surface-6: #2f4a78;
+  --surface-7: #3b5a8c;
+  --overlay: rgba(4, 8, 16, 0.65);
+  --text-strong: #f1f7ff;
+  --text: #c7d6ee;
+  --text-muted: #8aa0c4;
+  --border-faint: #1c2c48;
+  --border: #2a4066;
+  --border-strong: #3b5a8c;
+  --accent: #2563eb;
+  --accent-strong: #1d4ed8;
+  --accent-bright: #7dd3fc;
+  --accent-glow: rgba(96, 165, 250, 0.35);
+  --accent-soft: rgba(59, 130, 246, 0.14);
+  --accent-soft-strong: rgba(59, 130, 246, 0.24);
+  --accent-border: rgba(96, 165, 250, 0.4);
+  --accent-border-strong: rgba(96, 165, 250, 0.65);
+  --accent-ring: #60a5fa;
+  --accent-text: #bfdbfe;
+  --accent-contrast: #ffffff;
+
+  /* ---- Theme-independent semantic colours (dark-friendly) ---- */
+  --green-bg: rgba(34, 197, 94, 0.14);
+  --green-border: rgba(34, 197, 94, 0.5);
+  --green-text: #86efac;
+  --amber-bg: rgba(245, 158, 11, 0.14);
+  --amber-border: rgba(245, 158, 11, 0.5);
+  --amber-text: #fcd34d;
+  --red-bg: rgba(239, 68, 68, 0.14);
+  --red-border: rgba(239, 68, 68, 0.5);
+  --red-text: #fca5a5;
+  --sky-bg: rgba(56, 189, 248, 0.14);
+  --sky-border: rgba(56, 189, 248, 0.5);
+  --sky-text: #7dd3fc;
+  --blue-bg: rgba(59, 130, 246, 0.14);
+  --blue-border: rgba(59, 130, 246, 0.5);
+  --blue-text: #93c5fd;
+  --violet-bg: rgba(139, 92, 246, 0.14);
+  --violet-border: rgba(139, 92, 246, 0.5);
+  --violet-text: #c4b5fd;
+  --emerald-bg: #059669;
+  --emerald-text: #6ee7b7;
+
+  /* ---- Interactive chrome: thick, prominent border that blends
+       with the background (accent-bright mixed into the surface) ---- */
+  --btn-border: color-mix(in srgb, var(--accent-bright) 42%, var(--surface));
 }
 
+/* ---- Cyberpunk: hot magenta on deep violet ---- */
+html[data-theme='cyberpunk'] {
+  --bg-gradient: linear-gradient(150deg, #0b0418 0%, #23093f 45%, #2a0b33 100%);
+  --bg-solid: #0b0418;
+  --surface: #170a2e;
+  --surface-2: #120724;
+  --surface-3: #231040;
+  --surface-4: #2d1751;
+  --surface-5: #3a1f66;
+  --surface-6: #48287d;
+  --surface-7: #583492;
+  --overlay: rgba(8, 3, 16, 0.68);
+  --text-strong: #f8edff;
+  --text: #d9c7f2;
+  --text-muted: #a48cc7;
+  --border-faint: #2c1850;
+  --border: #43286e;
+  --border-strong: #5d3a92;
+  --accent: #db2777;
+  --accent-strong: #be185d;
+  --accent-bright: #f9a8d4;
+  --accent-glow: rgba(236, 72, 153, 0.4);
+  --accent-soft: rgba(219, 39, 119, 0.14);
+  --accent-soft-strong: rgba(219, 39, 119, 0.24);
+  --accent-border: rgba(236, 72, 153, 0.45);
+  --accent-border-strong: rgba(236, 72, 153, 0.7);
+  --accent-ring: #ec4899;
+  --accent-text: #fbcfe8;
+  --accent-contrast: #ffffff;
+}
+
+/* ---- Neon: bright green on near-black ---- */
+html[data-theme='neon'] {
+  --bg-gradient: linear-gradient(160deg, #02110a 0%, #052615 45%, #031a0f 100%);
+  --bg-solid: #031108;
+  --surface: #06190f;
+  --surface-2: #04140b;
+  --surface-3: #0a2717;
+  --surface-4: #0f3320;
+  --surface-5: #14432a;
+  --surface-6: #1a5435;
+  --surface-7: #226642;
+  --overlay: rgba(2, 10, 6, 0.68);
+  --text-strong: #edfff4;
+  --text: #c3ead2;
+  --text-muted: #7fae93;
+  --border-faint: #0f2b1b;
+  --border: #1a442b;
+  --border-strong: #276242;
+  --accent: #16a34a;
+  --accent-strong: #15803d;
+  --accent-bright: #86efac;
+  --accent-glow: rgba(74, 222, 128, 0.35);
+  --accent-soft: rgba(34, 197, 94, 0.14);
+  --accent-soft-strong: rgba(34, 197, 94, 0.24);
+  --accent-border: rgba(74, 222, 128, 0.4);
+  --accent-border-strong: rgba(74, 222, 128, 0.65);
+  --accent-ring: #4ade80;
+  --accent-text: #bbf7d0;
+  --accent-contrast: #04140b;
+}
+
+/* ---- Synthwave: orange on dark violet ---- */
+html[data-theme='synthwave'] {
+  --bg-gradient: linear-gradient(160deg, #150726 0%, #2b0f4a 45%, #3d1238 100%);
+  --bg-solid: #150726;
+  --surface: #1d0d33;
+  --surface-2: #170a28;
+  --surface-3: #2a1447;
+  --surface-4: #351a59;
+  --surface-5: #43226e;
+  --surface-6: #512b83;
+  --surface-7: #613697;
+  --overlay: rgba(10, 3, 18, 0.68);
+  --text-strong: #fff3ea;
+  --text: #ecd2e2;
+  --text-muted: #b596c7;
+  --border-faint: #351b57;
+  --border: #4d2a78;
+  --border-strong: #6a3c9e;
+  --accent: #ea580c;
+  --accent-strong: #c2410c;
+  --accent-bright: #fdba74;
+  --accent-glow: rgba(249, 115, 22, 0.38);
+  --accent-soft: rgba(234, 88, 12, 0.14);
+  --accent-soft-strong: rgba(234, 88, 12, 0.24);
+  --accent-border: rgba(249, 115, 22, 0.45);
+  --accent-border-strong: rgba(249, 115, 22, 0.7);
+  --accent-ring: #f97316;
+  --accent-text: #fed7aa;
+  --accent-contrast: #ffffff;
+}
+
+/* ---- Ocean: teal on deep blue-green ---- */
+html[data-theme='ocean'] {
+  --bg-gradient: linear-gradient(160deg, #021418 0%, #042c33 45%, #021e26 100%);
+  --bg-solid: #021418;
+  --surface: #06222a;
+  --surface-2: #041a20;
+  --surface-3: #0a2e38;
+  --surface-4: #0f3b47;
+  --surface-5: #144b59;
+  --surface-6: #1a5c6c;
+  --surface-7: #216d7f;
+  --overlay: rgba(1, 10, 12, 0.68);
+  --text-strong: #edfcff;
+  --text: #c2e8ee;
+  --text-muted: #7fb0b8;
+  --border-faint: #10333d;
+  --border: #1b4a57;
+  --border-strong: #2a6a7a;
+  --accent: #0d9488;
+  --accent-strong: #0f766e;
+  --accent-bright: #5eead4;
+  --accent-glow: rgba(45, 212, 191, 0.35);
+  --accent-soft: rgba(13, 148, 136, 0.16);
+  --accent-soft-strong: rgba(13, 148, 136, 0.26);
+  --accent-border: rgba(45, 212, 191, 0.4);
+  --accent-border-strong: rgba(45, 212, 191, 0.65);
+  --accent-ring: #2dd4bf;
+  --accent-text: #99f6e4;
+  --accent-contrast: #021418;
+}
+
+/* ============================================================
+   Base
+   ============================================================ */
 body {
   font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  background: var(--bg-gradient);
+  background-color: var(--bg-solid);
+  background-image: var(--bg-gradient);
   background-attachment: fixed;
   min-height: 100vh;
+  color: var(--text);
 }
 
-/* Map the existing indigo utilities to the chosen accent colour. */
-html[data-accent] .bg-indigo-600 { background-color: var(--accent); }
-html[data-accent] .hover\:bg-indigo-700:hover { background-color: var(--accent-strong); }
-html[data-accent] .bg-indigo-500 { background-color: var(--accent-ring); }
-html[data-accent] .bg-indigo-50 { background-color: var(--accent-soft); }
-html[data-accent] .hover\:bg-indigo-100:hover { background-color: var(--accent-soft-strong); }
-html[data-accent] .text-indigo-600 { color: var(--accent); }
-html[data-accent] .text-indigo-700 { color: var(--accent-strong); }
-html[data-accent] .text-indigo-900 { color: var(--accent-text); }
-html[data-accent] .hover\:text-indigo-900:hover { color: var(--accent-text); }
-html[data-accent] .border-indigo-200 { border-color: var(--accent-border); }
-html[data-accent] .border-indigo-300 { border-color: var(--accent-border-strong); }
-html[data-accent] .border-indigo-500 { border-color: var(--accent); }
-html[data-accent] .focus\:border-indigo-500:focus { border-color: var(--accent); }
-html[data-accent] .focus\:ring-indigo-200:focus { --tw-ring-color: var(--accent-border); }
-html[data-accent] .focus\:ring-indigo-300:focus { --tw-ring-color: var(--accent-border-strong); }
-html[data-accent] .focus\:ring-indigo-500:focus { --tw-ring-color: var(--accent); }
-html[data-accent] .focus-visible\:ring-indigo-500:focus-visible { --tw-ring-color: var(--accent); }
-html[data-accent] .ring-indigo-200 { --tw-ring-color: var(--accent-border); }
+/* Every default-coloured border picks up the theme. */
+html[data-theme] *,
+html[data-theme] *::before,
+html[data-theme] *::after {
+  border-color: var(--border);
+}
 
-/* Evidence highlights — visible beyond color alone (shade + bottom border).
-   data-active="true" marks the selected point's quote (stronger). */
+/* ============================================================
+   Utility-class overrides (Tailwind palette → theme variables)
+   ============================================================ */
+
+/* backgrounds */
+html[data-theme] .bg-white { background-color: var(--surface); }
+html[data-theme] .bg-slate-50 { background-color: var(--surface-2); }
+html[data-theme] .bg-slate-100 { background-color: var(--surface-3); }
+html[data-theme] .bg-slate-200 { background-color: var(--surface-4); }
+html[data-theme] .bg-slate-300 { background-color: var(--surface-5); }
+html[data-theme] .bg-slate-400 { background-color: var(--surface-6); }
+html[data-theme] .bg-slate-500 { background-color: var(--surface-7); }
+html[data-theme] .bg-slate-900\/50 { background-color: var(--overlay); }
+html[data-theme] .bg-indigo-50 { background-color: var(--accent-soft); }
+html[data-theme] .bg-indigo-50\/60 { background-color: color-mix(in srgb, var(--accent) 12%, var(--surface)); }
+html[data-theme] .bg-indigo-100 { background-color: var(--accent-soft-strong); }
+html[data-theme] .bg-indigo-500 { background-color: var(--accent-ring); }
+html[data-theme] .bg-indigo-600 { background-color: var(--accent); }
+html[data-theme] .bg-indigo-700 { background-color: var(--accent-strong); }
+html[data-theme] .bg-emerald-600 { background-color: var(--emerald-bg); }
+html[data-theme] .bg-green-50 { background-color: var(--green-bg); }
+html[data-theme] .bg-green-100 { background-color: var(--green-bg); }
+html[data-theme] .bg-amber-50 { background-color: var(--amber-bg); }
+html[data-theme] .bg-amber-100 { background-color: var(--amber-bg); }
+html[data-theme] .bg-red-50 { background-color: var(--red-bg); }
+html[data-theme] .bg-red-100 { background-color: var(--red-bg); }
+html[data-theme] .bg-sky-50 { background-color: var(--sky-bg); }
+html[data-theme] .bg-blue-100 { background-color: var(--blue-bg); }
+html[data-theme] .bg-violet-50 { background-color: var(--violet-bg); }
+
+/* text */
+html[data-theme] .text-slate-900 { color: var(--text-strong); }
+html[data-theme] .text-slate-800 { color: var(--text-strong); }
+html[data-theme] .text-slate-700 { color: var(--text); }
+html[data-theme] .text-slate-600 { color: var(--text); }
+html[data-theme] .text-slate-500 { color: var(--text-muted); }
+html[data-theme] .text-slate-400 { color: var(--text-muted); }
+html[data-theme] .text-white { color: var(--accent-contrast); }
+html[data-theme] .placeholder\:text-slate-400::placeholder { color: var(--text-muted); }
+html[data-theme] .text-indigo-600 { color: var(--accent); }
+html[data-theme] .text-indigo-700 { color: var(--accent-strong); }
+html[data-theme] .text-indigo-900 { color: var(--accent-text); }
+html[data-theme] .text-green-600 { color: #4ade80; }
+html[data-theme] .text-green-700 { color: var(--green-text); }
+html[data-theme] .text-green-800 { color: var(--green-text); }
+html[data-theme] .text-green-900 { color: var(--green-text); }
+html[data-theme] .text-amber-700 { color: var(--amber-text); }
+html[data-theme] .text-amber-800 { color: var(--amber-text); }
+html[data-theme] .text-amber-900 { color: var(--amber-text); }
+html[data-theme] .text-red-700 { color: var(--red-text); }
+html[data-theme] .text-red-800 { color: var(--red-text); }
+html[data-theme] .text-sky-800 { color: var(--sky-text); }
+html[data-theme] .text-sky-900 { color: var(--sky-text); }
+html[data-theme] .text-blue-900 { color: var(--blue-text); }
+html[data-theme] .text-violet-700 { color: var(--violet-text); }
+html[data-theme] .text-emerald-700 { color: var(--emerald-text); }
+
+/* borders */
+html[data-theme] .border-slate-200 { border-color: var(--border); }
+html[data-theme] .border-slate-300 { border-color: var(--border-strong); }
+html[data-theme] .border-slate-400 { border-color: var(--border-strong); }
+html[data-theme] .border-slate-900 { border-color: var(--text-strong); }
+html[data-theme] .border-white { border-color: var(--accent-contrast); }
+html[data-theme] .border-indigo-200 { border-color: var(--accent-border); }
+html[data-theme] .border-indigo-300 { border-color: var(--accent-border-strong); }
+html[data-theme] .border-indigo-500 { border-color: var(--accent); }
+html[data-theme] .border-green-300 { border-color: var(--green-border); }
+html[data-theme] .border-amber-200 { border-color: var(--amber-border); }
+html[data-theme] .border-amber-300 { border-color: var(--amber-border); }
+html[data-theme] .border-red-200 { border-color: var(--red-border); }
+html[data-theme] .border-red-300 { border-color: var(--red-border); }
+html[data-theme] .border-sky-200 { border-color: var(--sky-border); }
+html[data-theme] .border-sky-300 { border-color: var(--sky-border); }
+html[data-theme] .border-sky-400 { border-color: var(--sky-border); }
+html[data-theme] .border-blue-300 { border-color: var(--blue-border); }
+
+/* rings, focus, outline */
+html[data-theme] .ring-indigo-200 { --tw-ring-color: var(--accent-border); }
+html[data-theme] .ring-indigo-300 { --tw-ring-color: var(--accent-border-strong); }
+html[data-theme] .ring-indigo-500 { --tw-ring-color: var(--accent); }
+html[data-theme] .ring-red-400 { --tw-ring-color: var(--red-border); }
+html[data-theme] .ring-amber-400 { --tw-ring-color: var(--amber-border); }
+html[data-theme] .ring-offset-2 { --tw-ring-offset-color: var(--bg-solid); }
+html[data-theme] .focus\:ring-indigo-200:focus { --tw-ring-color: var(--accent-border); }
+html[data-theme] .focus\:ring-indigo-300:focus { --tw-ring-color: var(--accent-border-strong); }
+html[data-theme] .focus\:ring-indigo-500:focus { --tw-ring-color: var(--accent); }
+html[data-theme] .focus-visible\:ring-indigo-500:focus-visible { --tw-ring-color: var(--accent); }
+html[data-theme] .focus-visible\:ring-red-400:focus-visible { --tw-ring-color: var(--red-border); }
+html[data-theme] .focus-visible\:ring-amber-400:focus-visible { --tw-ring-color: var(--amber-border); }
+html[data-theme] .focus\:border-indigo-500:focus { border-color: var(--accent); }
+html[data-theme] .outline-slate-700 { outline-color: var(--text); }
+html[data-theme] .focus-visible\:outline-slate-700:focus-visible { outline-color: var(--text); }
+
+/* hover / disabled states */
+html[data-theme] .hover\:bg-slate-50:hover { background-color: var(--surface-2); }
+html[data-theme] .hover\:bg-slate-100:hover { background-color: var(--surface-3); }
+html[data-theme] .hover\:bg-indigo-700:hover { background-color: var(--accent-strong); }
+html[data-theme] .hover\:bg-indigo-100:hover { background-color: var(--accent-soft-strong); }
+html[data-theme] .hover\:bg-red-100:hover { background-color: var(--red-bg); }
+html[data-theme] .hover\:bg-amber-100:hover { background-color: var(--amber-bg); }
+html[data-theme] .hover\:text-indigo-900:hover { color: var(--accent-text); }
+html[data-theme] .hover\:text-slate-900:hover { color: var(--text-strong); }
+html[data-theme] .hover\:border-slate-300:hover { border-color: var(--border-strong); }
+html[data-theme] .disabled\:bg-slate-300:disabled { background-color: var(--surface-5); }
+
+/* ============================================================
+   Interactive chrome — thick, prominent borders that feel like
+   buttons and blend with the background (2px, accent-blended)
+   ============================================================ */
+html[data-theme] :is(button, input, select, textarea):not([role='radio']) {
+  border-width: 2px !important;
+  border-style: solid !important;
+  border-color: var(--btn-border) !important;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease,
+    color 0.15s ease, transform 0.05s ease;
+}
+
+html[data-theme] :is(button, input, select, textarea):not([role='radio']):hover:not(:disabled) {
+  border-color: var(--accent-bright) !important;
+  box-shadow: 0 0 0 1px var(--accent-glow), 0 0 16px -2px var(--accent-glow);
+}
+
+html[data-theme] :is(button, input, select, textarea):not([role='radio']):active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+html[data-theme] :is(button, input, select, textarea):not([role='radio']):focus-visible {
+  border-color: var(--accent-bright) !important;
+  box-shadow: 0 0 0 3px var(--accent-glow);
+  outline: none;
+}
+
+/* mode switch (radiogroup) — thick prominent border too */
+html[data-theme] [role='radiogroup'] {
+  border-width: 2px !important;
+  border-color: var(--btn-border) !important;
+}
+
+/* selected option highlight (theme swatches, toggles) */
+html[data-theme] button[aria-pressed='true'] {
+  border-color: var(--accent-bright) !important;
+  box-shadow: 0 0 0 1px var(--accent-glow), 0 0 14px -2px var(--accent-glow);
+}
+
+/* ============================================================
+   Highlight text — evidence quotes get a bright accent glow that
+   follows the theme; active selection is stronger.
+   ============================================================ */
 mark {
   background-color: #fef9c3;
   border-bottom: 2px solid #eab308;
@@ -54,4 +369,23 @@ mark {
 mark[data-active='true'] {
   background-color: #fde047;
   border-bottom-color: #ca8a04;
+}
+
+html[data-theme] mark {
+  background-color: color-mix(in srgb, var(--accent-bright) 26%, transparent);
+  color: var(--text-strong);
+  border-bottom: 2px solid var(--accent-bright);
+  border-radius: 3px;
+  padding: 0 3px;
+}
+
+html[data-theme] mark[data-active='true'] {
+  background-color: color-mix(in srgb, var(--accent-bright) 55%, transparent);
+  border-bottom-color: var(--accent-bright);
+  box-shadow: 0 0 0 1px var(--accent-glow), 0 0 14px var(--accent-glow);
+}
+
+html[data-theme] ::selection {
+  background: var(--accent);
+  color: var(--accent-contrast);
 }

@@ -130,7 +130,7 @@ export default function RequestInputPanel({
         )}
         {isLoading && mode === 'local' && (
           <span className="text-xs text-emerald-700" aria-live="polite">
-            🔒 Extracting on this device — your text never leaves the browser
+            Extracting with local rules — no AI call is made
           </span>
         )}
       </div>
