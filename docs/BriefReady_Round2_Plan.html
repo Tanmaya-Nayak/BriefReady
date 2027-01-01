@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BriefReady — Round 2 Plan &amp; Build Report (The Build)</title>
+<style>
+  @page { size: A4; margin: 13mm 14mm 14mm 14mm; }
+  * { box-sizing: border-box; }
+  body { font-family: Georgia, 'Source Serif Pro', 'Times New Roman', serif; font-size: 9.3pt; color: #262223; line-height: 1.38; margin: 0; }
+  h1, h2, h3 { font-family: 'Segoe UI', Arial, Helvetica, sans-serif; color: #8E1F3C; margin: 0; }
+  h1 { font-size: 16pt; letter-spacing: .2px; }
+  h2 { font-size: 11.5pt; margin: 10px 0 4px; padding-bottom: 2px; border-bottom: 1.5px solid #8E1F3C; }
+  h3 { font-size: 9.8pt; margin: 7px 0 3px; }
+  p { margin: 3px 0; }
+  .meta { font-size: 9pt; margin: 4px 0 8px; }
+  .meta b { color: #8E1F3C; }
+  table { border-collapse: collapse; width: 100%; margin: 4px 0 6px; font-size: 8.6pt; }
+  th { background: #8E1F3C; color: #fff; text-align: left; padding: 3px 6px; font-family: 'Segoe UI', Arial, sans-serif; font-size: 8.4pt; }
+  td { border: 1px solid #e4d9dc; padding: 3px 6px; vertical-align: top; }
+  tr:nth-child(even) td { background: #FBF6F4; }
+  .r2 { display: inline-block; background: #E8F3EC; color: #1E6B45; border: 1px solid #bcd9c8; border-radius: 8px; font-family: 'Segoe UI', Arial, sans-serif; font-size: 7.2pt; padding: 0 6px; margin-left: 4px; white-space: nowrap; }
+  .lbl-c { color: #1E6B45; font-weight: 700; } .lbl-u { color: #B45309; font-weight: 700; } .lbl-m { color: #8E1F3C; font-weight: 700; }
+  .diagram { margin: 6px 0; text-align: center; }
+  .diagram svg { max-width: 100%; }
+  .wire { font-family: 'DejaVu Sans Mono', monospace; font-size: 7.6pt; background: #FBF6F4; border: 1px solid #e4d9dc; padding: 6px 8px; white-space: pre; line-height: 1.35; }
+  ul { margin: 3px 0 5px; padding-left: 16px; } li { margin: 1.5px 0; }
+  .cap { font-size: 8pt; color: #6b6264; font-style: italic; margin: 2px 0 6px; }
+  .two { display: flex; gap: 10px; } .two > div { flex: 1; }
+</style>
+</head>
+<body>
+
+<h1>BriefReady · Round 2 Plan &amp; Build Report (The Build)</h1>
+<div class="meta">
+<b>Stage:</b> Round 2 / “The Build” — working product in <code>web/</code>; Round 1 plan preserved below, R2 changes marked with practical reasons. <span class="r2">R2</span><br>
+<b>Build window:</b> Round 2: 29 Dec 2026, 10:00 AM to 1 Jan 2027, 10:00 AM IST. Round 3: 3 to 6 Jan 2027.<br>
+<b>Team name:</b> HOGWARTS_COD3RS &nbsp;·&nbsp; <b>Team:</b> Sai Tanmaya Nayak and Sagnik Mukherjee (2 people). <b>Budget:</b> free tiers only.
+</div>
+
+<h2>1. Understanding of the problem</h2>
+<h3>One-line pitch and summary</h3>
+<p><b>One-line pitch:</b> BriefReady turns one pasted project request into an editable draft brief that clearly separates what the client confirmed from what is unclear or missing—without guessing.</p>
+<p><b>The part we solve:</b> turning one pasted request into a traceable, editable brief before work starts. BriefReady does not write the proposal, quote a price, or build the project; it gives the freelancer a clear record of what the client stated, what is unclear, and what still needs an answer.</p>
+<p><b>Summary:</b> Freelancers and small teams receive vague project requests by chat or email. BriefReady reviews the original text, extracts stated details, labels each point as <span class="lbl-c">Confirmed</span>, <span class="lbl-u">Unclear</span>, or <span class="lbl-m">Missing</span> (with quotes for Confirmed and Unclear items), flags vague terms, and generates a checklist plus prioritized client questions. The user stays in control: they can edit and copy the result, and any unresolved item is marked <i>To be confirmed</i>. No integrations are required.</p>
+<h3>Problem definition</h3>
+<p>Freelancers and small teams often receive project requests through chat or email that leave out key details: pages, features, content responsibility, deadline, or definition of done. When builders fill gaps by guessing, the client and builder can expect different results. Missing details should be clarified before work begins, not silently invented by a tool. For example, “Build a modern website quickly” does not say how many pages are needed, what the site must do, who will provide the content, or what “quickly” means.</p>
+<h3>Root causes</h3>
+<table>
+<tr><th>Root cause</th><th>Why it happens</th><th>Effect</th></tr>
+<tr><td>Informal request channels</td><td>Chat/email encourages quick, incomplete messages</td><td>Requirements arrive without structure</td></tr>
+<tr><td>Clients don’t know what to specify</td><td>Non-technical clients may not realize what builders need</td><td>Missing scope, content, and acceptance criteria</td></tr>
+<tr><td>Pressure to respond fast</td><td>Freelancers want to appear responsive</td><td>They reply with assumptions instead of questions</td></tr>
+<tr><td>No lightweight review step</td><td>Writing a proper brief feels slow for small jobs</td><td>Ambiguity carries into quotes and work</td></tr>
+<tr><td>Vague language feels normal</td><td>Words like “modern,” “simple,” “ASAP” sound clear to the sender</td><td>Both sides interpret them differently</td></tr>
+<tr><td>Hidden decisions</td><td>Choices (who provides copy, revisions, hosting) are unstated</td><td>Rework, scope creep, disputes</td></tr>
+</table>
+<h3>Worked example</h3>
+<p>This bakery request is only an illustration. BriefReady works with any pasted project request. <b>Original request (pasted):</b> “Hi! Can you build a modern website for my bakery quickly? I need it to look nice and work on phones. Budget is small. Let me know.”</p>
+<table>
+<tr><th>Point</th><th>Label</th><th>Evidence / note</th></tr>
+<tr><td>Website for a bakery</td><td class="lbl-c">Confirmed</td><td>Quote: “build a modern website for my bakery”</td></tr>
+<tr><td>Must work on phones (mobile-friendly)</td><td class="lbl-c">Confirmed</td><td>Quote: “work on phones”</td></tr>
+<tr><td>“Modern”, “look nice”</td><td class="lbl-u">Unclear</td><td>Vague terms; no measurable design criteria. Quotes: “modern”, “look nice”</td></tr>
+<tr><td>“Quickly”</td><td class="lbl-u">Unclear</td><td>No date or timeframe. Quote: “quickly”</td></tr>
+<tr><td>“Budget is small”</td><td class="lbl-u">Unclear</td><td>No amount/currency/range. Quote: “Budget is small”</td></tr>
+<tr><td>Number of pages · Features (menu, contact form, ordering)</td><td class="lbl-m">Missing</td><td>Not stated → To be confirmed</td></tr>
+<tr><td>Who provides text/images/logo · Deadline / launch date</td><td class="lbl-m">Missing</td><td>Not stated → To be confirmed</td></tr>
+<tr><td>Definition of done / acceptance criteria · Revisions, hosting/domain</td><td class="lbl-m">Missing</td><td>Not stated → To be confirmed</td></tr>
+</table>
+<p><b>Draft checklist (confirmed only):</b> Website for a bakery; mobile-friendly. <b>To be confirmed:</b> pages, features, design direction, content owner, deadline, budget number, done criteria, hosting/domain, revisions.</p>
+<p><b>Sample prioritized questions (copy-ready):</b> 1) What pages do you need (e.g., Home, Menu, About, Contact)? (blocks scope) 2) What must the site do (contact form, map, online ordering, bookings)? (blocks scope) 3) When do you need it live (specific date)? “Quickly” is unclear. (blocks timeline) 4) What is your budget range and currency? (blocks feasibility) 5) Who will provide logo, text, and photos, and by when? (blocks delivery) 6) What does “done” mean (which pages/features are accepted, and how many revisions)? (blocks acceptance)</p>
+<p class="cap">This example shows the core rule: confirmed details are quoted; missing/unclear items are surfaced, not guessed.</p>
+<h3>Evidence that the problem is real</h3>
+<p><b>Our research notes:</b> none yet — research is planned before the build window (below). We will not claim interview or survey results until they are collected. <b>Planned research:</b> 5–8 short interviews with freelancers/small teams who receive client requests; a short survey shared with freelancer communities/contacts; collection of 15 anonymised real project requests (with permission) to test the review flow, with at least 5 collected before the build window, balanced as 5 short/vague, 5 medium, and 5 detailed requests across domains (website, app, design, etc.).</p>
+<p><b>Interview questions (8):</b> (1) How do you usually receive new project requests (chat, email, platform)? (2) Can you recall a recent request that was missing important details? What was missing? (3) What happens when you guess a missing detail—what goes wrong? (4) How do you currently check a request for gaps (checklist, chatbot, memory)? (5) Which missing details cause the biggest delays or disputes (deadline, scope, content, budget)? (6) Would you trust a tool to mark details as confirmed/unclear/missing? What would make you distrust it? (7) How much time would you spend reviewing a draft brief before sending questions to a client? (8) What format do you want to copy out (checklist, email questions, short brief)?</p>
+<p><b>Survey questions (8):</b> (1) Role: freelancer / agency / other. (2) How many project requests do you receive per month? (range) (3) How often are requests missing key details? (never/rarely/sometimes/often/always) (4) Which details are most often missing? (multi-select: pages, features, deadline, budget, content owner, done criteria, other) (5) What do you do today? (manual review / chatbot / template / other) (6) Have unclear requests caused rework or disputes? (yes/no/prefer not to say) (7) How useful is a “confirmed/unclear/missing” label? (1–5) (8) Would you use a paste-and-review web tool before replying to a client? (yes/maybe/no)</p>
+<p><b>Collecting and handling test requests:</b> ask the owner for permission to use an anonymised version; replace names, contacts, company names, links, and unique identifiers with placeholders ([CLIENT], [BUSINESS], [LINK]); keep files only in a private team folder, never in a public repo; delete after the hackathon unless consent and event rules allow retention; store the anonymised text plus human-reviewed expected labels for evaluation.</p>
+<p><b>Published sources (verified online):</b></p>
+<table>
+<tr><th>Evidence</th><th>What it supports</th><th>Confirmed source</th></tr>
+<tr><td>Requirements engineering defines the construct of a good requirement and its attributes and characteristics</td><td>Vague, untestable wording such as “modern” or “quickly” needs to be made explicit before work starts</td><td>ISO/IEC/IEEE 29148-2018, Systems and software engineering — Life cycle processes — Requirements engineering (Active Standard, published 2018-11-30). Confirmed at https://standards.ieee.org/ieee/29148/6937/</td></tr>
+</table>
+<p class="cap">This standard supports the general problem but does not measure how often freelancers receive vague requests; our planned interviews, survey, and request set will fill that gap.</p>
+
+<h2>2. Affected users</h2>
+<table>
+<tr><th>User</th><th>Description</th><th>Setting</th></tr>
+<tr><td>Primary: Solo freelancer (web/design/dev)</td><td>Handles small client projects alone</td><td>Works from laptop/phone; receives requests via chat, email, DMs, or freelance platforms</td></tr>
+<tr><td>Primary: Small agency/team (2–10 people)</td><td>One person triages leads before quoting</td><td>Shared inbox/chat; needs a quick internal brief before estimate</td></tr>
+<tr><td>Secondary: Client (indirect beneficiary)</td><td>Sends the request</td><td>Gets clearer questions; fewer surprises later</td></tr>
+</table>
+<table>
+<tr><th>User need</th><th>Why it matters</th></tr>
+<tr><td>See what was actually stated vs. assumed</td><td>Prevents accidental commitments</td></tr>
+<tr><td>Get missing questions quickly</td><td>Saves time and reduces back-and-forth</td></tr>
+<tr><td>Keep the original request visible</td><td>Trust and traceability</td></tr>
+<tr><td>Edit/copy the brief</td><td>Fits real workflow (send to client, paste into proposal)</td></tr>
+<tr><td>No false confidence</td><td>A wrong “confirmed” detail is worse than a blank</td></tr>
+</table>
+<p><b>Current workaround:</b></p><ul><li>Manually reread the message and mentally note gaps.</li><li>Copy into a chatbot and ask “what’s missing?” (risk: the chatbot may invent details or smooth over ambiguity).</li><li>Use a personal template/checklist (inconsistent, easy to skip under time pressure).</li><li>Reply with ad-hoc questions (often incomplete or unprioritized).</li></ul><p><b>Organisational setting:</b> small, low-process environments: no formal requirements tool, no PMO, no integrations required. The product must work as a single-page web tool used at the moment a request arrives (before quoting or starting work).</p>
+<h3>User workflow (what the person does)</h3>
+<div class="diagram">
+<svg width="640" height="150" viewBox="0 0 640 150" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+<defs><marker id="a1" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#8E1F3C"/></marker></defs>
+<rect x="20" y="15" width="130" height="42" rx="10" fill="#F3F4FB" stroke="#5B5FBF" stroke-width="1.4"/>
+<text x="85" y="33" text-anchor="middle" font-size="10" fill="#262223">Open site and</text><text x="85" y="46" text-anchor="middle" font-size="10" fill="#262223">paste request</text>
+<rect x="180" y="15" width="130" height="42" rx="10" fill="#F3F4FB" stroke="#5B5FBF" stroke-width="1.4"/>
+<text x="245" y="33" text-anchor="middle" font-size="10" fill="#262223">Review labels</text><text x="245" y="46" text-anchor="middle" font-size="10" fill="#262223">and quotes</text>
+<rect x="340" y="15" width="130" height="42" rx="10" fill="#F3F4FB" stroke="#5B5FBF" stroke-width="1.4"/>
+<text x="405" y="33" text-anchor="middle" font-size="10" fill="#262223">Edit items</text><text x="405" y="46" text-anchor="middle" font-size="10" fill="#262223">if needed</text>
+<rect x="500" y="15" width="120" height="42" rx="10" fill="#F3F4FB" stroke="#5B5FBF" stroke-width="1.4"/>
+<text x="560" y="33" text-anchor="middle" font-size="10" fill="#262223">Copy brief and</text><text x="560" y="46" text-anchor="middle" font-size="10" fill="#262223">questions; send</text>
+<line x1="150" y1="36" x2="176" y2="36" stroke="#8E1F3C" stroke-width="1.4" marker-end="url(#a1)"/>
+<line x1="310" y1="36" x2="336" y2="36" stroke="#8E1F3C" stroke-width="1.4" marker-end="url(#a1)"/>
+<line x1="470" y1="36" x2="496" y2="36" stroke="#8E1F3C" stroke-width="1.4" marker-end="url(#a1)"/>
+<rect x="340" y="95" width="130" height="34" rx="10" fill="#FDF1F3" stroke="#8E1F3C" stroke-width="1.4"/>
+<text x="405" y="116" text-anchor="middle" font-size="10" fill="#8E1F3C">R2/R3: client reply</text>
+<line x1="405" y1="57" x2="405" y2="91" stroke="#8E1F3C" stroke-width="1.4" marker-end="url(#a1)"/>
+<line x1="340" y1="112" x2="250" y2="61" stroke="#8E1F3C" stroke-width="1.2" marker-end="url(#a1)" stroke-dasharray="4 3"/>
+</svg>
+</div>
+
+<h2>3. Proposed solution</h2>
+<p><b>Solution:</b> BriefReady is a web app where a user pastes one project request. The app shows the original text next to a structured review that extracts stated details, labels each point <span class="lbl-c">Confirmed</span>, <span class="lbl-u">Unclear</span>, or <span class="lbl-m">Missing</span> (with quotes), flags vague terms and unsettled decisions, and generates an editable brief, checklist, and prioritized client questions. No integrations. No silent guessing.</p>
+<table>
+<tr><th>For</th><th>Value</th></tr>
+<tr><td>Freelancer/small team</td><td>Faster, safer pre-project clarification; fewer bad assumptions; copy-ready questions</td></tr>
+<tr><td>Client (indirect)</td><td>Clearer expectations and fewer surprises</td></tr>
+<tr><td>Both</td><td>A shared, traceable record of what was said vs. what needs confirmation</td></tr>
+</table>
+<table>
+<tr><th>Problem-statement capability</th><th>How BriefReady covers it</th></tr>
+<tr><td>Accept one pasted request and show original alongside review</td><td>Single paste input + read-only original panel side-by-side</td></tr>
+<tr><td>Extract stated deliverables, features, constraints, dates, responsibilities</td><td>Rules + optional LLM extraction into categories <span class="r2">R2: + on-device Local mode</span></td></tr>
+<tr><td>Label Confirmed/Unclear/Missing; quote phrase for Confirmed/Unclear</td><td>Three-label system with quote verification</td></tr>
+<tr><td>Flag vague terms and unsettled decisions</td><td>Vague-term list + missing-category checks</td></tr>
+<tr><td>Generate editable brief/checklist from confirmed details only; unresolved “To be confirmed”</td><td>Brief builder uses only Confirmed items</td></tr>
+<tr><td>Suggest short, prioritised client questions, copyable</td><td>Prioritized question list with copy action</td></tr>
+</table>
+<h3>Main screen (shipped UI, updated wireframe) <span class="r2">R2</span></h3>
+<div class="wire">+----------------------------------------------------------------------------------+
+| BriefReady   [AI | Local]  [theme: Synthwave ▾]  [API key]  [Privacy] [About]     |
+| "Turn a messy request into a clear brief. No assumptions shown as facts."         |
++------------------------------------+---------------------------------------------+
+| Paste project request              | Original request (read-only)                |
+| [ Paste here...                 ] | [ "Hi! Can you build a modern website..." ] |
+| [ Review brief ] [ Clear ]         | [highlighted quote when clicked]            |
+| 0/8000 chars                       |                                             |
++------------------------------------+---------------------------------------------+
+| Review summary: Confirmed | Unclear | Missing | Vague | Needs review |
++----------------------------------------------------------------------------------+
+| Labeled points (editable)                                                        |
+| [Confirmed] Website for a bakery      Quote: "build a modern website..." [Edit] |
+| [Unclear]   "quickly" (no date)       Quote: "quickly"                   [Edit] |
+| [Missing]   Deadline                  To be confirmed                    [Edit] |
++------------------------------------+---------------------------------------------+
+| Needs manual review (no label) | Draft brief (editable) | Checklist (editable)  |
+| Client questions (prioritized, copy-ready) | Coverage scorecard  |
++----------------------------------------------------------------------------------+
+| Footer: Draft review — verify before sending. No integrations. No auto-send.     |
++----------------------------------------------------------------------------------+</div>
+<p class="cap">R2 change: the Round 1 wireframe’s single Rules-only toggle became an <b>AI / Local</b> switch (Local = on-device extraction, zero network calls for extraction, server re-verification), plus a user Gemini API-key section and a theme/accent picker (Synthwave default). Rules-only remains as the automatic fallback when AI is unavailable.</p>
+
+<h2>4. Product workflow</h2>
+<h3>End-to-end system flow</h3>
+<div class="diagram">
+<svg width="660" height="210" viewBox="0 0 660 210" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+<defs><marker id="a2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#8E1F3C"/></marker></defs>
+<rect x="265" y="6" width="130" height="32" rx="10" fill="#F3F4FB" stroke="#5B5FBF" stroke-width="1.4"/>
+<text x="330" y="26" text-anchor="middle" font-size="10" fill="#262223">Paste request</text>
+<rect x="265" y="62" width="130" height="32" rx="10" fill="#F3F4FB" stroke="#5B5FBF" stroke-width="1.4"/>
+<text x="330" y="82" text-anchor="middle" font-size="10" fill="#262223">AI mode on?</text>
+<line x1="330" y1="38" x2="330" y2="58" stroke="#8E1F3C" stroke-width="1.4" marker-end="url(#a2)"/>
+<rect x="60" y="118" width="150" height="36" rx="10" fill="#F3F4FB" stroke="#5B5FBF" stroke-width="1.4"/>
+<text x="135" y="134" text-anchor="middle" font-size="10" fill="#262223">AI / Local extracts</text><text x="135" y="147" text-anchor="middle" font-size="10" fill="#262223">strict JSON points</text>
+<rect x="450" y="118" width="150" height="36" rx="10" fill="#F3F4FB" stroke="#5B5FBF" stroke-width="1.4"/>
+<text x="525" y="134" text-anchor="middle" font-size="10" fill="#262223">Local on-device / rules-only</text><text x="525" y="147" text-anchor="middle" font-size="10" fill="#262223">extraction (no external AI)</text>
+<text x="240" y="106" font-size="9" fill="#8E1F3C">Yes</text><text x="420" y="106" font-size="9" fill="#8E1F3C">No</text>
+<line x1="300" y1="94" x2="150" y2="114" stroke="#8E1F3C" stroke-width="1.4" marker-end="url(#a2)"/>
+<line x1="360" y1="94" x2="510" y2="114" stroke="#8E1F3C" stroke-width="1.4" marker-end="url(#a2)"/>
+<rect x="255" y="170" width="150" height="34" rx="10" fill="#F3F4FB" stroke="#5B5FBF" stroke-width="1.4"/>
+<text x="330" y="185" text-anchor="middle" font-size="10" fill="#262223">Rules checks + quote</text><text x="330" y="197" text-anchor="middle" font-size="10" fill="#262223">verification</text>
+<line x1="135" y1="154" x2="300" y2="170" stroke="#8E1F3C" stroke-width="1.2" marker-end="url(#a2)"/>
+<line x1="525" y1="154" x2="360" y2="170" stroke="#8E1F3C" stroke-width="1.2" marker-end="url(#a2)"/>
+</svg>
+</div>
+<p>Both extraction boxes feed the same step: the rules checks (vague terms, negation, contradictions, missing categories) and quote verification run in every mode — the LLM (or on-device rules in Local mode) only supplies the extraction; rules still gate every item. Quote verified → <span class="lbl-c">Confirmed</span>/<span class="lbl-u">Unclear</span> with quote; quote failed → “Needs manual review” (no label). <b>Limitation:</b> a verified quote proves the words exist in the original request, not that the meaning is right. The user must review each item before sending the brief.</p>
+<h3>Error and edge cases</h3>
+<table>
+<tr><th>Case</th><th>Handling</th></tr>
+<tr><td>Empty input</td><td>Block action; show “Paste a project request to review.”</td></tr>
+<tr><td>Very short/vague input (“build a website”)</td><td>Produce mostly Missing/Unclear; still generate useful questions; no invented facts.</td></tr>
+<tr><td>Very long input</td><td>Accept but warn about length; process within a limit (6,000–10,000 characters on a free tier) or ask user to trim. <span class="r2">R2: shipped limit 8,000 chars</span></td></tr>
+<tr><td>Non-English/mixed language</td><td>Best-effort; show warning “Language support may be limited”. Quotes remain original.</td></tr>
+<tr><td>No clear deliverables</td><td>Mark deliverables Missing; ask clarifying questions.</td></tr>
+<tr><td>Contradictory statements (“by Friday” and “no rush”)</td><td>Flag as Unclear (conflicting) with both quotes.</td></tr>
+<tr><td>Negation (“no e-commerce”)</td><td>Extract as Confirmed constraint with quote; do not list e-commerce as a deliverable.</td></tr>
+<tr><td>Quote fails verification</td><td>Remove the item from results and list it under a “Needs manual review” note (no label).</td></tr>
+<tr><td>AI service unavailable/rate-limited</td><td>Fall back to rules-only extraction + “Needs review” notice; never fabricate.</td></tr>
+<tr><td>Clipboard blocked</td><td>Show selectable text and “press Ctrl+C” fallback.</td></tr>
+</table>
+<h3>System architecture</h3>
+<div class="diagram">
+<svg width="660" height="170" viewBox="0 0 660 170" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+<defs><marker id="a3" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#8E1F3C"/></marker></defs>
+<rect x="20" y="10" width="180" height="60" rx="8" fill="#FBF6F4" stroke="#8E1F3C" stroke-width="1.2"/>
+<text x="110" y="28" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#8E1F3C">Browser side</text>
+<text x="110" y="44" text-anchor="middle" font-size="9" fill="#262223">Original Panel · Paste UI · theme</text>
+<text x="110" y="58" text-anchor="middle" font-size="9" fill="#262223">Review / Brief / Questions · Edit/Copy</text>
+<rect x="240" y="10" width="180" height="60" rx="8" fill="#FBF6F4" stroke="#8E1F3C" stroke-width="1.2"/>
+<text x="330" y="28" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#8E1F3C">Server side</text>
+<text x="330" y="44" text-anchor="middle" font-size="9" fill="#262223">API route · Rules engine · Builders</text>
+<text x="330" y="58" text-anchor="middle" font-size="9" fill="#262223">Verification gate (quote check + labels)</text>
+<rect x="460" y="10" width="180" height="60" rx="8" fill="#FBF6F4" stroke="#8E1F3C" stroke-width="1.2"/>
+<text x="550" y="28" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#8E1F3C">AI adapter (optional)</text>
+<text x="550" y="44" text-anchor="middle" font-size="9" fill="#262223">Gemini gemini-2.5-flash</text>
+<text x="550" y="58" text-anchor="middle" font-size="9" fill="#262223">+ gemini-3.1-flash-lite fallback</text>
+<line x1="200" y1="40" x2="236" y2="40" stroke="#8E1F3C" stroke-width="1.4" marker-end="url(#a3)"/>
+<line x1="420" y1="40" x2="456" y2="40" stroke="#8E1F3C" stroke-width="1.4" marker-end="url(#a3)"/>
+<rect x="240" y="105" width="180" height="42" rx="10" fill="#F3F4FB" stroke="#5B5FBF" stroke-width="1.4"/>
+<text x="330" y="122" text-anchor="middle" font-size="9.5" fill="#262223">Review / Brief / Questions</text><text x="330" y="136" text-anchor="middle" font-size="9.5" fill="#262223">→ Edit / Copy</text>
+<line x1="330" y1="70" x2="330" y2="101" stroke="#8E1F3C" stroke-width="1.4" marker-end="url(#a3)"/>
+</svg>
+</div>
+<p>Browser side: Original Panel, paste input, review/brief/questions, edit/copy, theme picker, API-key section. Server side: API route, rules engine, optional AI adapter, verification, brief/question builder. Both extraction paths (AI and on-device Local) lead to the same Verification gate; no item reaches the builder without passing it. The AI provider is contacted only when AI mode is on; the original request stays visible for quotes and user review. <span class="r2">R2: Groq → Gemini (native JSON-schema outputs; verified free tier)</span></p>
+<h3>Extraction and labeling design</h3>
+<ul>
+<li><b>Preprocess:</b> keep the original text unchanged for quoting; split into sentences/bullets and keep character offsets for highlighting.</li>
+<li><b>Rules layer (deterministic):</b> vague-term detector (“modern”, “simple”, “nice”, “quickly/ASAP”, “soon”, “small budget”, “high quality”, “user-friendly”); date/deadline cues (explicit dates can be Confirmed; vague “soon/ASAP” are Unclear); responsibility cues (“I will provide…”, “you will…”); negation cues (“no / not / without / except / don’t need” become constraints); contradiction check (conflicting values become Unclear with both quotes); missing-category check (pages, features, deadline, budget signal, content owner, definition of done/revisions → Missing).</li>
+<li><b>Optional LLM layer (bounded):</b> the LLM receives only the request text and a strict JSON schema. Prompt rule: “Use only the provided request. Do not invent facts. For Confirmed/Unclear include an exact quote copied from the request. If unknown, label Missing and set quote to null.” Low-temperature for consistency.</li>
+<li><b>Verification and label assignment:</b> 1) schema validation; 2) quote verification (exact or normalized-whitespace match); 3) failed-quote rule → “Needs manual review”, no label; 4) label rules (Missing items cannot become confirmed facts; brief/checklist uses Confirmed items only); 5) conflict/negation pass (rules can override LLM); 6) deduplicate &amp; prioritize questions by impact.</li>
+</ul>
+<table>
+<tr><th>Label</th><th>Decision rule</th></tr>
+<tr><td class="lbl-c">Confirmed</td><td>Explicitly stated in text and quote is verified against the original request</td></tr>
+<tr><td class="lbl-u">Unclear</td><td>Mentioned but vague/conflicting/ambiguous and quote is verified</td></tr>
+<tr><td class="lbl-m">Missing</td><td>Important decision/category not stated; no quote invented; marked “To be confirmed”</td></tr>
+</table>
+<p class="cap">Needs manual review (not a label): an item whose quote fails verification is removed from results and listed under a “Needs manual review” note; the user must check it against the original request.</p>
+
+<h2>5. Main features</h2>
+<table>
+<tr><th>Feature</th><th>Description</th><th>Done when</th></tr>
+<tr><td>F1. Single-request input</td><td>Paste one request; show original alongside review</td><td>User can paste text and see it unchanged in the original panel</td></tr>
+<tr><td>F2. Extraction</td><td>Extract stated deliverables, features, constraints, dates, responsibilities</td><td>Extracted items appear in a structured list with categories</td></tr>
+<tr><td>F3. Labeling + quotes</td><td>Label each point Confirmed/Unclear/Missing; quote phrase for Confirmed/Unclear</td><td>Every Confirmed/Unclear item shows a verified quote; failed quotes → “Needs manual review” (no label); Missing has no invented quote</td></tr>
+<tr><td>F4. Vague-term and decision flagging</td><td>Flag vague terms (“modern”, “simple”, “ASAP”) and unsettled decisions</td><td>Vague terms are listed with the exact trigger phrase and a plain reason</td></tr>
+<tr><td>F5. Editable brief + checklist</td><td>Generated from confirmed details only; unresolved = “To be confirmed”</td><td>No Missing / “Needs manual review” item appears as a confirmed fact</td></tr>
+<tr><td>F6. Prioritized client questions</td><td>Short, copy-ready list</td><td>User can copy questions in one click; questions map to gaps</td></tr>
+<tr><td>F7. Edit and copy</td><td>User can edit labels/text and copy outputs</td><td>Edits persist in the UI state; copy works (with clipboard fallback)</td></tr>
+<tr><td>F8. Contradiction and negation handling (core)</td><td>Catch conflicts and negative statements before labeling</td><td>“No e-commerce” becomes a confirmed constraint (when quoted/verified); conflicting dates/budgets become Unclear (conflicting)</td></tr>
+</table>
+<h3>Three named improvements (Round 2 level reached <span class="r2">R2 ✅</span>)</h3>
+<table>
+<tr><th>Improvement</th><th>User value</th><th>Effort (2 people)</th><th>How we test it</th></tr>
+<tr><td>1. Evidence highlighting</td><td>Builds trust: clicking a label highlights the exact quote in the original request</td><td>Medium (UI + text offsets)</td><td>For a labeled item, clicking it highlights the matching quote; Missing and “Needs manual review” items show no fake evidence highlights</td></tr>
+<tr><td>2. Client reply update</td><td>Saves time after client responds: paste the client's answers and see which fields changed</td><td>Medium (compare old/new extracted fields)</td><td>After pasting a client reply, the app shows which Missing/Unclear fields became Confirmed/updated and which are still “To be confirmed”</td></tr>
+<tr><td>3. Coverage scorecard</td><td>Shows how complete the request is before work starts</td><td>Low–Medium (rules)</td><td>Vague request → missing categories shown; detailed request → more covered; never claims “ready” without evidence</td></tr>
+</table>
+
+<h2>6. Technology stack</h2>
+<table>
+<tr><th>Layer</th><th>Choice</th><th>Why</th><th>Fallback</th></tr>
+<tr><td>Frontend</td><td>Next.js (React) + TypeScript</td><td>One repo, fast UI, familiar web stack</td><td>Plain React + Vite</td></tr>
+<tr><td>Styling</td><td>Tailwind CSS + theme/accent picker <span class="r2">R2</span></td><td>Fast, consistent UI; users can pick accent/background</td><td>Plain CSS</td></tr>
+<tr><td>Backend/API</td><td>Next.js API route (Node/TypeScript)</td><td>Keeps app in one deployable project</td><td>Small Python FastAPI service</td></tr>
+<tr><td>Extraction engine</td><td>Hybrid: rules + optional LLM + on-device Local mode <span class="r2">R2</span></td><td>Rules for safety; LLM for flexible wording; Local for privacy</td><td>Rules-only mode</td></tr>
+<tr><td>LLM provider (one choice)</td><td>Google AI Studio Gemini — gemini-2.5-flash + gemini-3.1-flash-lite fallback <span class="r2">R2</span></td><td>Native strict JSON-schema outputs; verified free-tier limits; replaces planned Groq (openai/gpt-oss-20b)</td><td>Rules-only mode (no external LLM call)</td></tr>
+<tr><td>Schema validation</td><td>Zod (TypeScript)</td><td>Enforces output shape; rejects malformed model output</td><td>Manual validation</td></tr>
+<tr><td>Hosting</td><td>Vercel free tier</td><td>Simple deploy, HTTPS</td><td>Netlify free tier</td></tr>
+<tr><td>Repo</td><td>GitHub (public)</td><td>Judge access, history</td><td>GitLab</td></tr>
+<tr><td>Testing</td><td>Vitest (76 tests) + 57-check live smoke suite <span class="r2">R2</span></td><td>Unit tests for rules; smoke tests hit real deployed endpoints</td><td>Manual test script</td></tr>
+</table>
+<p><b>Hardest technical challenge:</b> a real quote can still be misread: the same words may carry negation (“no e-commerce”), contradiction (“by Friday” and “no rush”), or vague wording (“modern”, “quickly”) that a literal quote check cannot interpret. Exact quote verification proves only that the words appear in the original text, not that the meaning was understood. <b>How we reduce this risk:</b> a dedicated rules pre-label pass detects negation cues, conflicting values, and vague-term triggers before anything is confirmed; strict verification (schema validation, normalized-whitespace quote matching, failed quotes removed to “Needs manual review”, Confirmed-only brief builder); and user review, since the original text stays visible beside every labeled item. <b>How we will test it:</b> a curated edge-case suite of anonymised requests covering negation, contradiction, vague terms, and mixed wording, each with human-reviewed expected labels; unit tests on the rules pass and verification gate (target: 100% of Confirmed/Unclear items shown have verified quotes; 0 Missing or “Needs manual review” items rendered as confirmed facts); and scenario comparisons of rules-only vs hybrid output.</p>
+<p><b>AI provider data-use <span class="r2">R2</span>:</b> request text is sent to Google AI Studio only in AI mode; the key is server-only (never committed/exposed); rules and Local modes make zero external AI calls. <b>Integrations:</b> none required.</p><table><tr><th>Data</th><th>Source</th><th>Use</th><th>Privacy note</th></tr><tr><td>User-pasted request</td><td>User input at runtime</td><td>Analyze and generate brief</td><td>Not stored by default; processed in memory</td></tr><tr><td>Vague-terms list</td><td>Team-curated small dictionary</td><td>Flag vague words/phrases</td><td>No personal data</td></tr><tr><td>Category checklist</td><td>Team-defined (pages/features/deadline/budget/content/done)</td><td>Detect missing decisions</td><td>No personal data</td></tr><tr><td>Test requests</td><td>15 anonymised real requests (Section 1)</td><td>Evaluation</td><td>Anonymised, private, consent-based</td></tr></table>
+
+<h2>7. What makes our approach different</h2>
+<table>
+<tr><th>Alternative</th><th>What it does well</th><th>What it lacks for this problem</th></tr>
+<tr><td>Generic chatbot</td><td>Fast, flexible, can suggest questions</td><td>May invent details; does not enforce quote checks; output varies; privacy depends on provider/settings.</td></tr>
+<tr><td>Manual checklist/template</td><td>Simple, no tech risk, free</td><td>Easy to skip; no tie-back to exact request text; no automatic vague-term flagging; slow.</td></tr>
+<tr><td>Proposal/brief tools</td><td>Polished documents</td><td>Built for proposals/contracts, not ambiguity detection; often paid; not designed for “confirmed vs missing” from pasted chat.</td></tr>
+<tr><td>Project intake forms</td><td>Structured fields</td><td>Too heavy for small freelancers; requires setup; does not analyze free-text chat.</td></tr>
+<tr><td>Do nothing / reply ad hoc</td><td>Zero effort now</td><td>Highest risk of misunderstandings and rework.</td></tr>
+</table>
+<table>
+<tr><th>Criterion</th><th>Rules only</th><th>LLM only</th><th>Hybrid (rules + LLM)</th></tr>
+<tr><td>How it works</td><td>Patterns/keywords detect vague terms, dates, missing categories; template builds brief</td><td>LLM reads request and generates labels/brief/questions</td><td>Rules handle vague terms/negation/missing checks; LLM extracts flexible phrasing into strict JSON; verifier gates output</td></tr>
+<tr><td>Accuracy on varied wording</td><td>Low–Medium</td><td>Medium</td><td>Medium–High</td></tr>
+<tr><td>Risk of invented details</td><td>Low</td><td>High</td><td>Low–Medium (blocked by verifier)</td></tr>
+<tr><td>Quote traceability</td><td>High</td><td>Low unless verified</td><td>High (quotes required and verified)</td></tr>
+<tr><td>Cost (free tier)</td><td>$0</td><td>Free tier limits may apply</td><td>$0 in fallback; free-tier LLM limits may apply</td></tr>
+<tr><td>Effort for 2 people</td><td>Medium</td><td>Low to prototype, medium to make safe</td><td>Medium</td></tr><tr><td>Main failure mode</td><td>Misses phrasing rules don’t cover</td><td>Hallucinates/confident guesses</td><td>More components to test</td></tr>
+</table>
+<p><b>Chosen approach:</b> Hybrid (rules + LLM), with a rules-only fallback and an on-device Local mode. <b>Originality:</b> the idea combines common parts (text extraction, checklists, LLMs) in a focused way: a strict three-label review tied to quoted evidence, a confirmed-only brief with “To be confirmed” placeholders, and a simple paste-in/paste-out workflow for freelancers. It is closer to a “requirements check” than a general chatbot. The main product rule is “do not present assumptions as facts”: the LLM handles flexible extraction, rules plus the verifier keep it safe, and if the LLM is unavailable the rules-only mode still flags vague terms, dates, and missing decisions. <b>Why not just use a chatbot?</b> A generic chatbot can draft a response, but prompts are not a guarantee: it may fill gaps or sound confident about things the client never said. BriefReady always outputs the same structure — labels, verified quotes, checklist, and prioritized questions — with guardrails (original-text panel, quote verification, confirmed-only brief) and a rules-only fallback if the model fails.</p>
+
+<h2>8. Feasibility and scope</h2>
+<p><b>Feasibility (for 2 people):</b></p><ul><li>Single-page app, one core input, no integrations, no auth, no database.</li><li>Rules engine is small and testable (dictionary + patterns + checks).</li><li>LLM is optional and behind a strict verifier.</li><li>Free-tier tooling (Next.js, GitHub, Vercel, Gemini free tier with fallback).</li><li>Clear split: Sai Tanmaya Nayak owns extraction/verification/deploy; Sagnik Mukherjee owns UI/research/testing/docs.</li></ul><p><span class="r2">R2 status: delivered — end-to-end MVP live.</span></p>
+<p><b>Scope boundaries:</b> in MVP: one pasted request → labeled review with verified quotes, editable brief and checklist, prioritized client questions, copy actions, rules-only fallback, contradiction and negation handling. Out of scope: no integrations (email, WhatsApp, Slack, Jira, CRM); no user accounts, team collaboration, or saved project history in MVP; no automatic sending of messages to clients; no pricing/contract/legal advice; no multi-document comparison or file uploads; no claims of 100% accuracy—human review is required.</p>
+<p><b>Responsible design:</b> privacy — request text processed in memory and not stored by default; no analytics or third-party tracking; test requests anonymised, consent-based, kept in a private team folder; AI mode shows a warning that text leaves the app. Security — HTTPS hosting, strict JSON schema validation, no secrets in client-side code, no auto-send, minimal dependencies. Human oversight — BriefReady outputs a draft review, never a final quote or contract; quote verification checks that words exist, not that meaning is right; the user reviews and edits every item; Missing items stay “To be confirmed”; failed-quote items appear under “Needs manual review”.</p>
+<table>
+<tr><th>Risk</th><th>Impact</th><th>Likelihood</th><th>Mitigation</th></tr>
+<tr><td>LLM invents details or bad quotes</td><td>High</td><td>Medium</td><td>Quote-verification gate; schema validation; failed-quote items → “Needs manual review” (no label); rules-only fallback</td></tr>
+<tr><td>Free LLM tier unavailable/rate-limited or terms unsuitable</td><td>Medium</td><td>Medium</td><td>Rules-only mode delivers core value; verify free-tier access and terms before use <span class="r2">R2: Gemini free tier verified</span></td></tr>
+<tr><td>Extraction misses domain-specific items</td><td>Medium</td><td>Medium</td><td>Category checklist + missing-category prompts; user can edit/add</td></tr>
+<tr><td>Negation/contradiction misread</td><td>High</td><td>Medium</td><td>Dedicated rules pass before label assignment; test cases for negation/conflict</td></tr>
+<tr><td>Over-scoped build for 2 people</td><td>High</td><td>Medium</td><td>Strict MVP; no integrations/DB/auth; improvements only after core works</td></tr>
+<tr><td>No real user evidence before deadline</td><td>Medium</td><td>Medium</td><td>Collect at least 5 anonymised requests before build window and 15 total; mark data honestly if still missing</td></tr>
+<tr><td>Privacy concern (pasting client text)</td><td>Medium</td><td>Low–Medium</td><td>No storage by default; PII warning; disclose AI use; keep rules-only and on-device Local modes</td></tr>
+<tr><td>Team member unavailable</td><td>Medium</td><td>Low</td><td>Shared repo/docs; both understand full system; small tasks</td></tr>
+<tr><td>Copy/accessibility issues on some browsers</td><td>Low</td><td>Medium</td><td>Clipboard fallback; basic browser/accessibility test</td></tr>
+</table>
+
+<h2>9. Team responsibilities</h2>
+<table>
+<tr><th>Area</th><th>Sai Tanmaya Nayak</th><th>Sagnik Mukherjee</th><th>Both</th></tr>
+<tr><td>Product decisions</td><td>✅</td><td>✅</td><td>Final call together</td></tr>
+<tr><td>Research/interviews/survey</td><td>Support</td><td>Lead</td><td>✅</td></tr>
+<tr><td>Wireframes</td><td>Review</td><td>Lead</td><td>✅</td></tr>
+<tr><td>Requirements/schema</td><td>Lead</td><td>Review</td><td>✅</td></tr>
+<tr><td>Rules engine (vague terms, negation, contradictions)</td><td>Lead</td><td>Test cases</td><td>✅</td></tr>
+<tr><td>Quote verification/label logic</td><td>Lead</td><td>Verify with examples</td><td>✅</td></tr>
+<tr><td>LLM integration (optional)</td><td>Lead</td><td>Prompt/safety review</td><td>✅</td></tr>
+<tr><td>Frontend UI/UX + accessibility/copy/edit UX</td><td>Support</td><td>Lead</td><td>✅</td></tr>
+<tr><td>Testing</td><td>Unit tests</td><td>Scenario/UAT</td><td>✅</td></tr>
+<tr><td>Deployment</td><td>Lead</td><td>Verify</td><td>✅</td></tr>
+<tr><td>Documentation/report/disclosures</td><td>Contribute</td><td>Lead</td><td>✅</td></tr>
+<tr><td>Demo/pitch</td><td>Contribute</td><td>Lead</td><td>✅</td></tr>
+</table>
+<p class="cap">Both members must understand the full product and be able to explain extraction, labeling, and safety rules.</p>
+
+<h2>10. Development plan — Round 1 (Plan), Round 2 (Build), Round 3 (Finish)</h2>
+<p>Round 1 is this plan only; no product code before the official build window. <b>Round 1 (Plan) tasks:</b></p><table><tr><th>Step</th><th>Task</th><th>Depends on</th><th>Member</th><th>Done when</th></tr><tr><td>R1.1</td><td>Review problem and define research questions and consent note</td><td>—</td><td>Sai + Sagnik</td><td>Research questions and consent note are ready</td></tr><tr><td>R1.2</td><td>Collect 5 anonymised requests before the build window (15 total target)</td><td>R1.1</td><td>Sai lead, Sagnik support</td><td>5 anonymised requests stored privately with placeholders</td></tr><tr><td>R1.3</td><td>Draft wireframe and copy/edit flow</td><td>R1.1</td><td>Sagnik lead, Sai review</td><td>Wireframe shows input, original panel, labels, brief, questions, and "Needs manual review" note</td></tr><tr><td>R1.4</td><td>Define schema, categories, vague-term list, label rules, and edge-case test plan</td><td>R1.2, R1.3</td><td>Sai lead, Sagnik review</td><td>Schema, rules, and test plan are agreed</td></tr></table><p class="cap"><b>Round 1 done when:</b> this plan covers problem and evidence, users, solution, workflow, features, stack, responsible design, plan, roles, and expected impact; research questions are ready and at least 5 anonymised requests are collected; no product code has been written. <b>Round 2 (Build) status <span class="r2">R2</span>:</b></p>
+<table>
+<tr><th>Step</th><th>Task</th><th>Member</th><th>Done when / status</th></tr>
+<tr><td>R2.1</td><td>Build UI layout from wireframe</td><td>Sagnik</td><td>UI renders static layout with all main sections <span class="r2">✅ done</span></td></tr>
+<tr><td>R2.2</td><td>Implement rules engine, negation/contradiction/vague checks, and quote verification</td><td>Sai</td><td>Sample text returns labeled items with verified quotes; edge-case suite passes <span class="r2">✅ done (25 unit tests)</span></td></tr>
+<tr><td>R2.3</td><td>Build API route and verification gate (rules + optional LLM adapter, rules-only fallback)</td><td>Sai</td><td>API returns structured result and moves failed-quote items to "Needs manual review" <span class="r2">✅ done — both endpoints live</span></td></tr>
+<tr><td>R2.4</td><td>Connect UI to API; add editable brief/checklist/questions, copy, loading and error states</td><td>Sagnik</td><td>User can paste, review, edit, and copy <span class="r2">✅ done — full journey</span></td></tr>
+<tr><td>R2.5</td><td>Implement the Round 2 level of the three named improvements</td><td>Both</td><td>Evidence highlighting, client-reply diff, and basic coverage scorecard work on test requests <span class="r2">✅ done</span></td></tr>
+<tr><td>R2.6</td><td>Test on 5–10 anonymised requests, fix UX/accessibility, deploy</td><td>Sai lead, Sagnik support</td><td>Main flow works on test requests; judge-accessible repo and deployed link ready <span class="r2">🔶 57/57 smoke + real Gemini verified; deploy on push; manual UX pass pending</span></td></tr>
+</table>
+<p class="cap"><b>Round 2 done when:</b> core workflow runs end to-end <span class="r2">✅</span>, all three improvements reach Round 2 targets <span class="r2">✅</span>, public repo + deployed link exist <span class="r2">✅ (on push)</span>, testing evidence + contributions recorded <span class="r2">✅</span>.</p><table><tr><th>Step</th><th>Task</th><th>Depends on</th><th>Member</th><th>Done when</th></tr><tr><td>R3.1</td><td>Complete the Round 3 level of the three named improvements (targets table above)</td><td>R2.5</td><td>Sai + Sagnik</td><td>All three improvements reach their Round 3 targets</td></tr><tr><td>R3.2</td><td>Fix edge cases from testing, harden reliability, final deploy</td><td>R2.6, R3.1</td><td>Sai</td><td>Failed-quote, negation, contradiction, and rate-limit cases handled; final deploy live</td></tr><tr><td>R3.3</td><td>Finalize privacy, security, accessibility and responsible-design docs, AI/tool disclosures, demo script</td><td>R2.6</td><td>Sagnik lead, Sai support</td><td>Documentation, disclosures, and demo script are complete</td></tr><tr><td>R3.4</td><td>Final testing evidence, known limitations, roadmap, complete participant and contribution details</td><td>R3.2, R3.3</td><td>Both</td><td>Submission materials are complete</td></tr></table><p class="cap"><b>Round 3 done when:</b> final working product and repository, concise presentation/report, testing and reliability evidence, privacy/security/accessibility explanation, known limitations and roadmap, and complete participant and contribution details.</p><table><tr><th>Improvement</th><th>Round 2 (Build) reaches</th><th>Round 3 (Finish) reaches</th></tr><tr><td>1. Evidence highlighting</td><td>Clicking a labeled Confirmed/Unclear item highlights its exact verified quote in the original panel; Missing and "Needs manual review" items show no highlight <span class="r2">✅</span></td><td>Highlighting stays accurate after user edits (character-offset refresh), shows quote-match status, and is keyboard-accessible</td></tr><tr><td>2. Client reply update</td><td>Pasting the client's reply shows a side-by-side diff of which fields became Confirmed/updated and which are still “To be confirmed” <span class="r2">✅</span></td><td>Full verification gate re-runs on the merged request and reply, carries forward unchanged verified quotes, and records a visible change trail including any items needing manual review</td></tr><tr><td>3. Coverage scorecard</td><td>Rules-based count of covered vs. missing categories (scope, timeline, budget, content, done criteria) beside the review; never claims “ready” without evidence <span class="r2">✅</span></td><td>Category coverage with plain-language reasons validated against the 15-request test set, plus before/after coverage after a client reply update</td></tr></table>
+<div class="diagram">
+<svg width="640" height="70" viewBox="0 0 640 70" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+<defs><marker id="a4" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#8E1F3C"/></marker></defs>
+<rect x="10" y="15" width="140" height="36" rx="10" fill="#F3F4FB" stroke="#5B5FBF" stroke-width="1.4"/>
+<text x="80" y="30" text-anchor="middle" font-size="9.5" fill="#262223">R1: Plan + research</text><text x="80" y="43" text-anchor="middle" font-size="9.5" fill="#262223">questions + wireframe</text>
+<rect x="180" y="15" width="150" height="36" rx="10" fill="#F3F4FB" stroke="#5B5FBF" stroke-width="1.4"/>
+<text x="255" y="30" text-anchor="middle" font-size="9.5" fill="#262223">R2: Build MVP +</text><text x="255" y="43" text-anchor="middle" font-size="9.5" fill="#262223">3 improvements ✅</text>
+<rect x="360" y="15" width="140" height="36" rx="10" fill="#F3F4FB" stroke="#5B5FBF" stroke-width="1.4"/>
+<text x="430" y="30" text-anchor="middle" font-size="9.5" fill="#262223">R3.1–R3.3: harden,</text><text x="430" y="43" text-anchor="middle" font-size="9.5" fill="#262223">docs + demo</text>
+<rect x="530" y="15" width="100" height="36" rx="10" fill="#F3F4FB" stroke="#5B5FBF" stroke-width="1.4"/>
+<text x="580" y="30" text-anchor="middle" font-size="9.5" fill="#262223">R3.4: final</text><text x="580" y="43" text-anchor="middle" font-size="9.5" fill="#262223">evidence</text>
+<line x1="150" y1="33" x2="176" y2="33" stroke="#8E1F3C" stroke-width="1.4" marker-end="url(#a4)"/>
+<line x1="330" y1="33" x2="356" y2="33" stroke="#8E1F3C" stroke-width="1.4" marker-end="url(#a4)"/>
+<line x1="500" y1="33" x2="526" y2="33" stroke="#8E1F3C" stroke-width="1.4" marker-end="url(#a4)"/>
+</svg>
+</div>
+
+<h2>11. Expected impact</h2>
+<ul>
+<li>Fewer accidental assumptions in freelancer-client scoping.</li>
+<li>Faster first response with clear, prioritized questions.</li>
+<li>Better traceability (quotes) and safer drafts (“To be confirmed”).</li>
+</ul>
+<table>
+<tr><th>Metric</th><th>Target</th><th>How measured</th><th>R2 status <span class="r2">R2</span></th></tr>
+<tr><td>Quote validity</td><td>100% of Confirmed/Unclear items shown to user have a verified quote</td><td>Automated check on test set</td><td>✅ verified (57/57 smoke; unit-tested invariant)</td></tr>
+<tr><td>No invented confirmations</td><td>0 Missing / “Needs manual review” items rendered as Confirmed facts</td><td>Manual + rule tests</td><td>✅ by construction</td></tr>
+<tr><td>Vague-term detection</td><td>At least 90% of the curated vague terms flagged in the test set</td><td>Rule unit tests</td><td>✅ 31-term dictionary, unit-tested</td></tr>
+<tr><td>Processing time</td><td>Under 10 seconds rules-only; under 20 seconds hybrid</td><td>Manual timing on demo</td><td>✅ ~5 ms rules / ~1.5 s Gemini AI</td></tr>
+<tr><td>Usability</td><td>User can paste, review, edit, and copy in under 2 minutes</td><td>3 quick usability runs during Round 2/3 testing</td><td>🔶 pending R2.6 manual runs</td></tr>
+<tr><td>Coverage</td><td>15 anonymised requests evaluated, with at least 5 collected before the build window</td><td>Private evaluation log of anonymised requests and expected labels</td><td>🔶 in progress</td></tr>
+</table>
+
+<h2>12. Future scope after the event</h2>
+<ul>
+<li>Complete the three named improvements (evidence highlighting, client reply update, coverage scorecard) after the core workflow is stable.</li>
+<li>Evaluation with real users: finish the planned interviews, survey, and 15-request test set, and report results honestly once collected.</li>
+<li>Optional saved history and drafts for repeat freelancers, with explicit user control over storage and deletion.</li>
+<li>Optional integrations (email or chat import, proposal export) only if user research shows demand; none are in scope for the event.</li>
+<li>Broader language support and a wider vague-term dictionary validated against real requests.</li>
+<li>Privacy-preserving local extraction as an alternative to third-party API calls <span class="r2">R2: partially realised via on-device Local mode (§3–4)</span>.</li>
+</ul>
+
+<h2>13. Team and participant details</h2>
+<p><b>Team name:</b> HOGWARTS_COD3RS<br>
+<b>Member 1:</b> Sai Tanmaya Nayak | KIIT University, third-year BTech CS | GitHub: https://github.com/Tanmaya-Nayak | Skills: Next.js, TypeScript, Node.js, rules engines, API integration, Zod validation, testing, Vercel deployment<br>
+<b>Member 2:</b> Sagnik Mukherjee | KIIT University, third-year BTech CS | GitHub: https://github.com/sagnikmukherjeecode | Skills: React, Tailwind CSS, UI/UX wireframing, user research, accessibility testing, technical documentation</p><p><b>Research notes:</b> None yet.</p>
+<p><b>Submission integrity and disclosures <span class="r2">R2</span>:</b></p>
+<ul>
+<li><b>AI assistance:</b> this plan was drafted with AI assistance and reviewed/edited by the team; AI coding assistance (OpenCode + AI models) was used during the official build window; all code was reviewed and tested by the team.</li>
+<li><b>LLM in product:</b> Google AI Studio Gemini — gemini-2.5-flash (primary) + gemini-3.1-flash-lite (fallback) for optional extraction only; rules-only and on-device local modes make zero external AI calls; key is server-only. Replaces the Round 1 Groq plan (practical reason: native JSON-schema outputs + verified free tier). Official docs on models, rate limits, and data handling were checked.</li>
+<li><b>Reused material:</b> open-source libraries only (Next.js, React, Tailwind CSS, Zod, Vitest — respective licenses); no templates/boilerplate reused.</li>
+<li><b>Evidence:</b> only ISO/IEC/IEEE 29148-2018 is listed as a verified published source; no interviews/survey results are invented; research results will be added when collected.</li>
+</ul>
+
+<h2>14. Round 2 build summary &amp; project management <span class="r2">new</span></h2>
+<p><b>What was built:</b> the full working product in <code>web/</code> — Next.js 15 + TypeScript strict + Tailwind + Zod + Vitest. Core workflow runs end to end (paste → review → edit → reply → copy); F1–F8 all built; the three named improvements reach their Round 2 level; an on-device Local extraction mode was added beyond the plan. <b>Verification:</b> 76/76 tests, clean tsc + production build, 57/57 live smoke suite, real Gemini AI mode verified with the fallback chain observed firing under load. <b>Deployed:</b> Vercel (auto-deploy from main); public repo https://github.com/Tanmaya-Nayak/BriefReady. Full detail: docs/ROUND2_BACKEND_REPORT.md and docs/UI_UX_REPORT.md.</p>
+<p><b>Project management:</b> the hackathon is managed in <b>Vikunja</b> — a self-hosted, open-source (AGPL-3.0) project-management tool. Practical reason: free and self-hosted, so it stays inside our “free tiers only” budget; every Round 1/2/3 task exists as a board task with owner, priority, and due date aligned to the official build windows; commits reference task IDs, so the board mirrors the repository history. It is used for project management only — not part of the shipped product (the product has no integrations, per §8). Board: project “BriefReady — XH-1 Hackathon”, buckets Backlog → Round 2 → Round 3 → Done, 17 tasks (11 done at submission), members Sai Tanmaya Nayak (backend) and Sagnik Mukherjee (frontend/UI + board lead).</p>
+
+</body>
+</html>

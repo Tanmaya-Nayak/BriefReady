@@ -1,6 +1,6 @@
-# BriefReady — Round 1 Plan (The Plan)
+# BriefReady — Round 2 Plan & Build Report (The Build)
 
-**Stage:** Round 1 / “The Plan” — idea and plan only; no product code before the official build window.  
+**Stage:** Round 2 / “The Build” — working product in `web/`; the Round 1 plan is preserved below (R2 changes marked with practical reasons).  
 **Build window:** Round 2: 29 Dec 2026, 10:00 AM to 1 Jan 2027, 10:00 AM IST. Round 3: 3 to 6 Jan 2027.  
 **Team name:** HOGWARTS_COD3RS  
 **Team:** Sai Tanmaya Nayak and Sagnik Mukherjee (2 people). Budget: free tiers only.
@@ -13,10 +13,11 @@
 
 - **Live demo:** https://briefready-neon-alpha.vercel.app (deployed on Vercel; every push to `main` auto-deploys)
 
-- **Run it:** `cd web && npm install && npm run dev` → API at `POST /api/review` and `POST /api/reply-update`. Tests: `npm run test` (55 backend tests). Typecheck: `npx tsc --noEmit`. Production: `npm run build && npm run start`.
+- **Run it:** `cd web && npm install && npm run dev` → API at `POST /api/review` and `POST /api/reply-update`. Tests: `npm run test` (76 tests: 55 backend + 21 UI). Typecheck: `npx tsc --noEmit`. Production: `npm run build && npm run start`.
 - **API contract (the UI is built separately against it):** [`docs/API_CONTRACT.md`](docs/API_CONTRACT.md) — shared types, both endpoints, real captured JSON, UI integration notes.
 - **Backend report:** [`docs/ROUND2_BACKEND_REPORT.md`](docs/ROUND2_BACKEND_REPORT.md) — completed features, tech/implementation details, the documented model change, real test results.
 - **Round 1 plan:** [`docs/BriefReady_Round1.pdf`](docs/BriefReady_Round1.pdf) / [`docs/BriefReady_Round1.docx`](docs/BriefReady_Round1.docx) and the sections below.
+- **Round 2 plan & build report:** [`docs/BriefReady_Round2_Plan.pdf`](docs/BriefReady_Round2_Plan.pdf) (10 pp, warm-editorial style with diagrams) / [`.docx`](docs/BriefReady_Round2_Plan.docx) / [`.html`](docs/BriefReady_Round2_Plan.html) — surgical update of the Round 1 plan (all original content kept; R2 changes marked with practical reasons; §14 build summary + Vikunja PM).
 
 ### Team & Round 2 ownership
 
@@ -184,7 +185,7 @@ BriefReady is a web app where a user pastes one project request. The app shows t
 
 ### Main screen (simple wireframe)
 
-> **Evolution note (31 Dec, Round 2):** the shipped UI replaced the Round 1 wireframe's single `Rules-only mode: ON/OFF` toggle with a **3-mode segmented switch — AI / Local / Rules**. Local mode extracts on-device (zero network calls for extraction) with server-side re-verification; see `docs/UI_UX_REPORT.md` §1 and §6.
+> **Evolution note (31 Dec, Round 2):** the shipped UI replaced the Round 1 wireframe's single `Rules-only mode: ON/OFF` toggle with an **AI / Local** segmented switch plus a **user Gemini API key** section and a **theme/accent picker** (Synthwave default; dark/neon themes). Local mode extracts on-device (zero network calls for extraction) with server-side re-verification; see `docs/UI_UX_REPORT.md` §1 and §6. (Updated 1 Jan 2027 to match upstream `acfa6ca`.)
 
 ```text
 +----------------------------------------------------------------------------------+
@@ -269,13 +270,13 @@ flowchart TB
     API --> AI[AI Adapter optional]
     RULES --> VERIFY[Verification quote check + labels]
     AI --> VERIFY
-    AI <-->|if AI mode on| GROQ[Groq API]
+    AI <-->|if AI mode on| GEM[Gemini API: gemini-2.5-flash + gemini-3.1-flash-lite fallback]
     VERIFY --> BUILD[Brief / Question Builder]
     BUILD --> RES[Review / Brief / Questions]
     RES --> EDIT[Edit / Copy]
 ```
 
-Browser side: Original Panel, paste input, review/brief/questions, edit/copy. Server side: API route, rules engine, optional AI adapter, verification, brief/question builder. Both extraction paths (Rules Engine and AI Adapter) lead to the same Verification gate; no item reaches the builder without passing it. Groq is contacted only when AI mode is on; the original request stays visible for quotes and user review.
+Browser side: Original Panel, paste input, review/brief/questions, edit/copy. Server side: API route, rules engine, optional AI adapter, verification, brief/question builder. Both extraction paths (Rules Engine and AI Adapter) lead to the same Verification gate; no item reaches the builder without passing it. The Gemini API is contacted only when AI mode is on; the original request stays visible for quotes and user review. Local mode extracts on-device (zero network calls for extraction) with server-side re-verification.
 
 ### Extraction and labeling design
 **Preprocess:** keep the original text unchanged for quoting; split into sentences/bullets and keep character offsets for highlighting.
