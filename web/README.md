@@ -12,7 +12,7 @@ Next.js 15 (App Router) + TypeScript (strict) + Tailwind CSS + Zod + Vitest. Bac
 | React / React DOM | 19.3.1 | UI (Sagnik's half) |
 | TypeScript | 5.9.3 | strict mode |
 | Zod | 3.25.76 | API + LLM-response validation |
-| Vitest | 3.2.7 | 55 backend tests |
+| Vitest | 3.2.7 | 55 backend tests (76 total with 21 UI tests) |
 | Tailwind CSS | 3.4.19 | styling (Sagnik's half) |
 
 ## Setup

@@ -33,6 +33,8 @@
 
 ---
 
+> **Preservation note:** sections 1–13 below are the Round 1 plan as written pre-build (historical). Where Round 2 changed a decision — Groq → Gemini, +on-device Local mode, theme/accent picker, user Gemini API-key section, Playwright → live smoke suite — the Round 2 section above and the R2-marked `docs/BriefReady_Round2_Plan.pdf` take precedence.
+
 ## 1. Understanding of the problem
 
 ### One-line pitch and summary
